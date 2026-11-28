@@ -1,0 +1,124 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+
+.footer {
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #380c0c 0%, #240707 100%);
+    color: #EAECEE;
+    border-top: 2px solid #7a1818;
+    box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.45);
+    padding: 45px 8% 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2.5rem;
+    padding-bottom: 30px;
+}
+
+.footer-col {
+    flex: 1;
+    text-align: left;
+}
+
+.footer-col h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+}
+
+.footer-col h3 i {
+    color: #e67e22; 
+}
+
+.footer-col p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d0d3d4;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.footer-col p i {
+    color: #e67e22;
+}
+
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #922b21;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.social-icons a:hover {
+    background-color: #7a1818;
+    border-color: #e67e22;
+    transform: translateY(-3px);
+}
+
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #a6acaf;
+}
+
+
+@media (max-width: 880px) {
+    .footer-container {
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+
+    .footer-col {
+        flex: 1 1 40%;
+    }
+}
+
+@media (max-width: 540px) {
+    .footer-container {
+        flex-direction: column;
+    }
+
+    .footer-col {
+        flex: 1 1 100%;
+    }
+}

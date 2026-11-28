@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/*design hero section */
+.hero-container {
+    width: 100%;
+    min-height: 40vh;
+    background-image: url("/static/Rooms/images/hero.png ");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-text {
+  color: white;
+  text-align: center;
+}
+
+.hero-text h1 {
+  font-size: 45px;
+  font-weight: 500;
+  line-height: 100px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  font-weight: 18px;
+  line-height: 30px;
+}
+
+.hero-btn {
+  text-decoration: none;
+  color: white;
+  background: #380c0c;
+  padding: 10px 30px;
+  border-radius: 5px;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+.hero-btn:hover {
+  background: white;
+  color: #380c0c;
+}
