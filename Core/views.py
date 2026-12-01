@@ -10,19 +10,16 @@ class ContactForm(forms.Form):
 
 # Create your views here.
 def home(request):
-    return render(request, 'Rooms/home.html')
+    return render(request, 'Core/home.html')
 
 def about(request):
-    return render(request, 'Rooms/about.html')
+    return render(request, 'Core/about.html')
 
-def rooms(request):
-    return render(request, 'Rooms/rooms.html')
+
+
+
 
 def contact(request):
-    return render(request, 'Rooms/contact.html', {"form": ContactForm()})
-
-
-def add(request):
     if request.method == 'POST':
         form = ContactForm(request.POST) 
 
@@ -34,4 +31,4 @@ def add(request):
         else:
             form = ContactForm()
     else:
-        return render(request, 'tasks/add.html', {'form': form})
+        return render(request, 'Core/contact.html', {"form": ContactForm()})

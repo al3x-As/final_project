@@ -1,0 +1,195 @@
+h1 {
+    color: #380c0c;
+    font-size: 35px;
+    padding: 15px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+p {
+    color: #380c0c;
+    font-size: 20px;
+    
+    margin-top: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.contact-container {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 40px 25px;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* CARDS */
+.form-card {
+    background: #f0efef;
+    border: 1px solid rgba(155, 92, 255, 0.25);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.form-card h2 {
+    color: #380c0c;
+    font-size: 25px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* CONTACT FORM */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Django-generated form fields */
+.form-group p {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+.form-group label {
+    color: #380c0c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #393957;
+    border-radius: 10px;
+    background: white;
+    color: #020202;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    
+    box-shadow: 0 0 0 3px #380c0c;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #77778f;
+}
+
+/* SUBMIT BUTTON */
+.submit-btn {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #380c0c);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px #380c0c;
+}
+
+/* MAP */
+.map-wrapper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid #393957;
+    margin-bottom: 25px;
+}
+
+.map-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 260px;
+}
+
+/* CONTACT DETAILS */
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-details p {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #380c0c;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-details i {
+    color: #380c0c;
+    font-size: 21px;
+    min-width: 22px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 850px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-container {
+        margin: 30px auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .contact-container {
+        padding: 25px 15px;
+    }
+
+    .contact-container h1 {
+        font-size: 32px;
+    }
+
+    .contact-container .subtitle {
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .map-wrapper iframe {
+        height: 220px;
+    }
+}

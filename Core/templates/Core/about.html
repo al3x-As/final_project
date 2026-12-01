@@ -1,12 +1,12 @@
-{% extends 'Rooms/layout.html' %}
+{% extends 'Core/layout.html' %}
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'Rooms/css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'Core/css/about.css' %}">
 {% endblock %}
 
 {% block js %}
-    <script src="{% static 'js/about.js' %}"></script>
+    <script src='{% static "/Core/js/about.js" %}' defer></script>
 
 {% endblock %}
 
@@ -22,7 +22,7 @@
           Whether you're solving ancient mysteries, escaping a secret laboratory, or uncovering hidden clues,
           every second counts. Work together, think creatively, and see if you have what it takes to escape!
         </p>
-        <a href="{% url 'Rooms:rooms' %}" class="book-button">Explore Our Rooms</a>
+        
 
         <h2>60 MINUTES. ONE MISSION. <i class="bi bi-key"></i></h2>
         <p>Search for clues, solve the puzzles, and escape before time runs out. </p>
@@ -52,7 +52,7 @@
             <button class="nav-arrow" onclick="scrollCarousel(-360)" aria-label="Previous Team Member">
               <i class="bi bi-chevron-left"></i>
             </button>
-            <button class="nav-arrow" onclick="scrollCarousel(360)" aria-label="Next Team Member">
+            <button class="nav-arrow"  onclick="scrollCarousel(360)" aria-label="Next Team Member">
               <i class="bi bi-chevron-right"></i>
             </button>
           </div>
@@ -60,7 +60,7 @@
 
         <div class="card-container" >
           <div class="card">
-            <img src="{% static 'Rooms/images/pete.jpeg' %}" alt="Petros Arvanitis">
+            <img src="{% static 'Core/images/pete.jpeg' %}" alt="Petros Arvanitis">
             <div class="card-content">
               <h3>Petros Arvanitis</h3>
               <h4>Owner</h4>
@@ -70,7 +70,7 @@
           </div>
 
           <div class="card">
-            <img src="{% static 'Rooms/images/alex.jpeg' %}" alt="Alex Seretis">
+            <img src="{% static 'Core/images/alex.jpeg' %}" alt="Alex Seretis">
             <div class="card-content">
               <h3>Alex Seretis</h3>
               <h4>Game Master</h4>
@@ -80,7 +80,7 @@
           </div>
 
           <div class="card">
-            <img src="{% static 'Rooms/images/eleni.jpeg' %}" alt="Eleni Stavrou">
+            <img src="{% static 'Core/images/eleni.jpeg' %}" alt="Eleni Stavrou">
             <div class="card-content">
               <h3>Eleni Stavrou</h3>
               <h4>Game Master</h4>
@@ -90,7 +90,7 @@
           </div>
 
           <div class="card">
-            <img src="{% static 'Rooms/images/xristofors.jpeg' %}" alt="Xristoforos Seretis">
+            <img src="{% static 'Core/images/xristoforos.jpeg' %}" alt="Xristoforos Seretis">
             <div class="card-content">
               <h3>Xristoforos Seretis</h3>
               <h4>Lead Actor</h4>
@@ -99,7 +99,7 @@
           </div>
 
           <div class="card">
-            <img src="{% static 'Rooms/images/mechanic.jpeg' %}" alt="Dimitris Petrakis">
+            <img src="{% static 'Core/images/mechanic.jpeg' %}" alt="Dimitris Petrakis">
             <div class="card-content">
               <h3>Dimitris Petrakis</h3>
               <h4>Puzzle Builder & Technician</h4>

@@ -6,14 +6,15 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="{% static 'Rooms/css/navbar.css' %}">
-        <link rel="stylesheet" href="{% static 'Rooms/css/footer.css' %}">
+        <link rel="stylesheet" href="{% static 'Core/css/navbar.css' %}">
+        <link rel="stylesheet" href="{% static 'Core/css/footer.css' %}">
         
         {% block css %}
 
         {% endblock %}
 
         {% block js %}
+   
 
         {% endblock %}
 
@@ -27,7 +28,7 @@
     <body>
         <nav class="navbar">
             <div class="navbar-container">
-                <a href="{% url 'Rooms:home'%}" class="navbar-logo"><i class="bi bi-door-closed"></i> EscapeVerse </a>
+                <a href="{% url 'Core:home'%}" class="navbar-logo"><i class="bi bi-door-closed"></i> EscapeVerse </a>
 
                 <button class="navbar-toggle" aria-label="Toggle navigation menu">
                     <span class="bar"></span>
@@ -36,10 +37,10 @@
                 </button>
 
                 <ul class="navbar-menu">
-                    <li><a href="{% url 'Rooms:home' %}">Home</a></li>
-                    <li><a href="{% url 'Rooms:about' %}">About</a></li>
-                    <li><a href="{% url 'Rooms:rooms' %}">Rooms</a></li>
-                    <li><a href="{% url 'Rooms:contact' %}">Contact</a></li>
+                    <li><a href="{% url 'Core:home' %}">Home</a></li>
+                    <li><a href="{% url 'Core:about' %}">About</a></li>
+                    
+                    <li><a href="{% url 'Core:contact' %}">Contact</a></li>
                     <li>
                         <div class="dark-lightmode" title="Toggle Theme">
                             <i class="bi bi-moon-fill moon"></i>
