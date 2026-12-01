@@ -8,6 +8,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
         <link rel="stylesheet" href="{% static 'Core/css/navbar.css' %}">
         <link rel="stylesheet" href="{% static 'Core/css/footer.css' %}">
+        <script src="{% static 'Core/js/navbar.js' %}" defer></script>
         
         {% block css %}
 
@@ -39,7 +40,7 @@
                 <ul class="navbar-menu">
                     <li><a href="{% url 'Core:home' %}">Home</a></li>
                     <li><a href="{% url 'Core:about' %}">About</a></li>
-                    
+                    <li><a href="{% url 'rooms:rooms' %}">Rooms</a></li>                    
                     <li><a href="{% url 'Core:contact' %}">Contact</a></li>
                     <li>
                         <div class="dark-lightmode" title="Toggle Theme">
