@@ -1,0 +1,159 @@
+/* =========================================
+   ESCAPE ROOM CART PAGE
+   EscapeVerse Espresso & Gold Theme
+========================================= */
+
+/* Cart Container */
+.container.my-4 {
+    max-width: 1140px;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+/* Cart Heading */
+.container.my-4 h2 {
+    color: #1a0d0a;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #3d241c;
+}
+
+/* Cart Table */
+.container.my-4 .table {
+    width: 100%;
+    background-color: #241410;
+    color: #f8f5f0;
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: collapse;
+    border: 1px solid #3d241c;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    margin-bottom: 1.5rem;
+}
+
+/* Table Header */
+.container.my-4 .table thead th {
+    background-color: #1a0d0a;
+    color: #e09f3e;
+    text-align: left;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #3d241c;
+    white-space: nowrap;
+}
+
+/* Table Body */
+.container.my-4 .table tbody td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    color: #f8f5f0;
+    font-size: 0.95rem;
+    border-bottom: 1px solid #3d241c;
+}
+
+/* Alternating Rows */
+.container.my-4 .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #2b1813;
+}
+
+/* Row Hover */
+.container.my-4 .table tbody tr:hover {
+    background-color: #361f18;
+    transition: background-color 0.2s ease;
+}
+
+.container.my-4 .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Grand Total */
+.text-end {
+    text-align: right;
+}
+
+.container.my-4 h4.text-end {
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.5rem;
+    background-color: #241410;
+    color: #e09f3e;
+    border: 1px solid #3d241c;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Action Button */
+.btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.container.my-4 .btn-primary {
+    background-color: #e09f3e;
+    color: #1a0d0a;
+}
+
+.container.my-4 .btn-primary:hover {
+    background-color: #f3b552;
+    color: #1a0d0a;
+}
+
+/* Empty Cart Message */
+.container.my-4 > p {
+    background-color: #241410;
+    color: #c4b5a5;
+    border: 1px solid #3d241c;
+    padding: 2.25rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    margin-bottom: 1.5rem;
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+    .container.my-4 h2 {
+        font-size: 1.65rem;
+    }
+
+    .container.my-4 .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .container.my-4 .table thead th,
+    .container.my-4 .table tbody td {
+        padding: 0.85rem 1rem;
+        font-size: 0.88rem;
+    }
+
+    .container.my-4 .btn-primary {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

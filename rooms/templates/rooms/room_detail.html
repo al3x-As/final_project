@@ -1,0 +1,55 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'rooms/css/room_detailed.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        <!-- Left Column: Escape Room Story & Specs -->
+        <div class="col-md-7">
+            <div class="mb-2">
+                <span class="badge bg-dark">{{ room.theme }}</span>
+                <span class="badge bg-danger">Difficulty: {{ room.difficulty }}</span>
+            </div>
+            <h2>{{ room.title }}</h2>
+            {% if room.image_url %}
+                <img src="{{ room.image_url }}" class="img-fluid rounded mb-3" alt="{{ room.title }}">
+            {% endif %}
+            <p class="lead">{{ room.storyline }}</p>
+
+            <ul class="list-group mb-4">
+                <li class="list-group-item"><strong>Duration:</strong> {{ room.duration_minutes }} Minutes</li>
+                <li class="list-group-item"><strong>Team Size:</strong> {{ room.min_players }} to {{ room.max_players }} Players</li>
+                <li class="list-group-item"><strong>Price:</strong> ${{ room.price_per_person }} per player</li>
+            </ul>
+            <a href="{% url 'rooms:rooms' %}" class="btn btn-secondary">&larr; Back to All Rooms</a>
+        </div>
+
+        <!-- Right Column: Booking Options Form -->
+        <div class="col-md-5">
+            <div class="card p-4 shadow-sm">
+                <h4 class="mb-3">Reserve Your Session</h4>
+
+                {% if error_message %}
+                    <div class="alert alert-danger">{{ error_message }}</div>
+                {% endif %}
+
+                <form action="{% url 'rooms:room_detail' room.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        {{ form.as_p }}
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        Add Session to Cart
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

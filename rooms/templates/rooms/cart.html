@@ -1,0 +1,53 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'rooms/css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h2 class="mb-4">Your Escape Room Cart</h2>
+
+    {% if cart %}
+        <table class="table table-striped bg-white shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Escape Room</th>
+                    <th>Date</th>
+                    <th>Time Slot</th>
+                    <th>Players</th>
+                    <th>Total Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                <tr>
+                    <td>{{ item.title }}</td>
+                    <td>{{ item.date }}</td>
+                    <td>{{ item.time_slot }}</td>
+                    <td>{{ item.players }}</td>
+                    <td>${{ item.total_price }}</td>
+                    <td>
+                        <a href="{% url 'rooms:remove_from_cart' forloop.counter0 %}" class="btn btn-sm btn-danger btn-remove">
+                            Remove
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4 class="text-end">Grand Total: ${{ grand_total }}</h4>
+
+        <div class="d-flex justify-content-between align-items-center mt-3 cart-actions">
+            <a href="{% url 'rooms:rooms' %}" class="btn btn-primary">Browse More Rooms</a>
+            <a href="{% url 'rooms:clear_cart' %}" class="btn btn-outline-danger btn-clear">Clear Cart</a>
+        </div>
+    {% else %}
+        <p>Your booking cart is empty.</p>
+        <a href="{% url 'rooms:rooms' %}" class="btn btn-primary">Explore Escape Rooms</a>
+    {% endif %}
+</div>
+{% endblock %}
