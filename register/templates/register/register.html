@@ -1,22 +1,35 @@
 {% extends "Core/layout.html" %}
 {% load static %}
 
-
-
 {% block css %}
-    <link rel="stylesheet" href="{% static 'Core/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'Core/css/register.css' %}">
 {% endblock %}
+
 
 {% block tittle %}
     register page
 {% endblock %}
 
 {% block content %}
-    <form method="POST" class="form-group">
-        {% csrf_token %}
+    <div class="register-page-container">
+        <div class="register-card">
+            <div class="register-card-header">
+                <h2 class="register-card-title">Create an Account</h2>
+                <p class="register-card-subtitle">Join EscapeVerse and start your next adventure</p>
+            </div>
 
-        {{ form }}
+            <form method="POST" class="form-group">
+                {% csrf_token %}
 
-        <button type="submit">Register</button>
-    </form>
+                {{ form }}
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p class="register-login-prompt">
+                Already have an account?
+                <a href="{% url 'login' %}" class="register-login-link">Login </a>
+            </p>
+        </div>
+    </div>
 {% endblock %}

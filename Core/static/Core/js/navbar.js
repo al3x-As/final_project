@@ -1,10 +1,9 @@
-// 1. Select DOM elements
 const navbarToggle = document.querySelector(".navbar-toggle");
 const navbarMenu = document.querySelector(".navbar-menu");
 const themeToggle = document.querySelector(".dark-lightmode");
 const navLinks = document.querySelectorAll(".navbar-menu li a");
 
-// 2. Apply Saved Theme on Page Load
+// Apply Saved Theme on Page Load
 function loadSavedTheme() {
     const savedTheme = localStorage.getItem("theme");
 
@@ -15,7 +14,7 @@ function loadSavedTheme() {
     }
 }
 
-// 3. Dark / Light Mode Toggle + Save to localStorage
+// Dark / Light Mode Toggle + Save to localStorage
 function toggleDarkMode() {
     document.body.classList.toggle("dark");
 
@@ -28,7 +27,7 @@ function toggleDarkMode() {
 
 themeToggle.addEventListener("click", toggleDarkMode);
 
-// 4. Mobile Navbar Toggle
+//  Mobile Navbar Toggle
 function toggleMobileMenu() {
     navbarToggle.classList.toggle("active");
     navbarMenu.classList.toggle("active");
@@ -36,7 +35,7 @@ function toggleMobileMenu() {
 
 navbarToggle.addEventListener("click", toggleMobileMenu);
 
-// 5. Highlight the Active Page Link
+//  Highlight the Active Page Link
 function setActiveLink() {
     const currentPath = window.location.pathname;
 

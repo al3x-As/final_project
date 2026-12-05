@@ -86,8 +86,15 @@
                             </ul>
                         </li>
                     {% else %}
-                        <li><a href="{% url 'login' %}">Login</a></li>
-                        <li><a href="{% url 'register:register' %}">Register</a></li>
+                        <li class="nav-auth-group">
+                            <a href="{% url 'login' %}" class="cta-btn cta-login">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </a>
+                        </li>
+
+                        <li class="nav-auth-group">
+                            <a href="{% url 'register:register' %}" class="cta-btn cta-register">Register</a>
+                        </li>
                     {% endif %}
                 </ul>
             </div>

@@ -134,6 +134,92 @@ body.dark {
     height: 6px;
 }
 
+
+
+.navbar-menu .nav-auth-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: 0.5rem;
+}
+
+/* Disable standard link dot & underline */
+.navbar-menu li a.cta-btn::before {
+    display: none !important;
+}
+
+.navbar-menu li a.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Secondary CTA: Glass & Brushed Gold Outline (Login) */
+.navbar-menu li a.cta-login {
+    background: rgba(212, 163, 89, 0.08);
+    color: #f3efe6;
+    border: 1.5px solid #d4a359;
+}
+
+.navbar-menu li a.cta-login i {
+    color: #d4a359;
+    font-size: 15px;
+    transition: transform 0.25s ease;
+}
+
+.navbar-menu li a.cta-login:hover,
+.navbar-menu li a.cta-login.active {
+    background: rgba(212, 163, 89, 0.22);
+    color: #ffffff;
+    border-color: #f3b552;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(212, 163, 89, 0.22);
+}
+
+.navbar-menu li a.cta-login:hover i {
+    transform: translateX(2px);
+}
+
+/* Primary CTA: Metallic Gold Gradient & Glow (Register) */
+.navbar-menu li a.cta-register {
+    background: linear-gradient(135deg, #f3b552 0%, #d4a359 55%, #b88438 100%);
+    color: #1a0609;
+    border: 1.5px solid #f3b552;
+    box-shadow: 0 4px 15px rgba(212, 163, 89, 0.38);
+}
+
+.navbar-menu li a.cta-register i {
+    color: #1a0609;
+    font-size: 14px;
+    transition: transform 0.25s ease;
+}
+
+.navbar-menu li a.cta-register:hover,
+.navbar-menu li a.cta-register.active {
+    background: linear-gradient(135deg, #ffd07b 0%, #e09f3e 100%);
+    color: #120406;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(224, 159, 62, 0.55);
+}
+
+.navbar-menu li a.cta-register:hover i {
+    transform: rotate(-15deg);
+}
+
+.navbar-menu li a.cta-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
 /* Rotate chevron smoothly on hover */
 .nav-dropdown a .bi-chevron-down {
     display: inline-block;
@@ -312,6 +398,17 @@ body:not(.dark) .dark-lightmode .sun {
     .navbar-menu li {
         flex-direction: column;
         align-items: flex-start;
+        width: 100%;
+    }
+
+    .navbar-menu .nav-auth-group {
+        flex-direction: column;
+        width: 100%;
+        margin-left: 0;
+        gap: 0.75rem;
+    }
+
+    .navbar-menu li a.cta-btn {
         width: 100%;
     }
 
