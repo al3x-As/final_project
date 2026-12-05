@@ -1,50 +1,53 @@
 {% extends "Core/layout.html" %}
 {% load static %}
 
-
 {% block css %}
     <link rel="stylesheet" href="{% static 'rooms/css/room_detailed.css' %}">
 {% endblock %}
 
-
 {% block content %}
-<div class="container my-4">
-    <div class="row">
+<div class="room-detail-page">
+    <div class="room-detail-layout">
         <!-- Left Column: Escape Room Story & Specs -->
-        <div class="col-md-7">
-            <div class="mb-2">
-                <span class="badge bg-dark">{{ room.theme }}</span>
-                <span class="badge bg-danger">Difficulty: {{ room.difficulty }}</span>
+        <div class="room-info-card">
+            <div class="room-badges">
+                <span class="room-badge room-badge-theme">{{ room.theme }}</span>
+                <span class="room-badge room-badge-difficulty">Difficulty: {{ room.difficulty }}</span>
             </div>
-            <h2>{{ room.title }}</h2>
-            {% if room.image_url %}
-                <img src="{{ room.image_url }}" class="img-fluid rounded mb-3" alt="{{ room.title }}">
-            {% endif %}
-            <p class="lead">{{ room.storyline }}</p>
 
-            <ul class="list-group mb-4">
-                <li class="list-group-item"><strong>Duration:</strong> {{ room.duration_minutes }} Minutes</li>
-                <li class="list-group-item"><strong>Team Size:</strong> {{ room.min_players }} to {{ room.max_players }} Players</li>
-                <li class="list-group-item"><strong>Price:</strong> ${{ room.price_per_person }} per player</li>
+            <h2 class="room-title">{{ room.title }}</h2>
+
+            {% if room.image_url %}
+                <img src="{{ room.image_url }}" class="room-cover-image" alt="{{ room.title }}">
+            {% endif %}
+
+            <h3 class="room-description-heading">Mission Briefing</h3>
+            <p class="room-storyline">{{ room.story }}</p>
+
+            <ul class="room-specs-list">
+                <li class="room-spec-item"><strong>Duration:</strong> {{ room.duration_minutes }} Minutes</li>
+                <li class="room-spec-item"><strong>Team Size:</strong> {{ room.min_players }} to {{ room.max_players }} Players</li>
+                <li class="room-spec-item"><strong>Price:</strong> ${{ room.price_per_player }} per player</li>
             </ul>
-            <a href="{% url 'rooms:rooms' %}" class="btn btn-secondary">&larr; Back to All Rooms</a>
+
+            <a href="{% url 'rooms:rooms' %}" class="btn-back-rooms"><i class="bi bi-arrow-left"></i> Back to All Rooms</a>
         </div>
 
-        <!-- Right Column: Booking Options Form -->
-        <div class="col-md-5">
-            <div class="card p-4 shadow-sm">
-                <h4 class="mb-3">Reserve Your Session</h4>
+        
+        <div class="room-booking-column">
+            <div class="room-booking-card">
+                <h4 class="booking-card-title">Reserve Your Session</h4>
 
                 {% if error_message %}
-                    <div class="alert alert-danger">{{ error_message }}</div>
+                    <div class="booking-error-alert">{{ error_message }}</div>
                 {% endif %}
 
-                <form action="{% url 'rooms:room_detail' room.id %}" method="post">
+                <form action="{% url 'rooms:room_detail' room.id %}" method="post" class="booking-form">
                     {% csrf_token %}
-                    <div class="mb-3">
+                    <div class="booking-form-fields">
                         {{ form.as_p }}
                     </div>
-                    <button type="submit" class="btn btn-success w-100">
+                    <button type="submit" class="btn-add-to-cart">
                         Add Session to Cart
                     </button>
                 </form>

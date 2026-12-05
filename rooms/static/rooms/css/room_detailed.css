@@ -1,30 +1,14 @@
-/* =========================================
-   ESCAPE ROOM DETAIL PAGE
-   EscapeVerse Espresso & Gold Theme
-========================================= */
 
-/* Layout & Spacing */
-.container.my-4 {
+
+/* Page Container & Two-Column Grid */
+.room-detail-page {
     max-width: 1140px;
     margin: 2rem auto;
     padding: 0 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.mb-2 {
-    margin-bottom: 0.5rem;
-}
-
-.mb-3 {
-    margin-bottom: 1rem;
-}
-
-.mb-4 {
-    margin-bottom: 1.5rem;
-}
-
-/* Two-Column Grid (Replaces Bootstrap .row / .col-md-*) */
-.row {
+.room-detail-layout {
     display: flex;
     flex-wrap: wrap;
     margin-left: -1rem;
@@ -32,22 +16,8 @@
     align-items: flex-start;
 }
 
-.col-md-7 {
-    width: 58.3333%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    box-sizing: border-box;
-}
-
-.col-md-5 {
-    width: 41.6667%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    box-sizing: border-box;
-}
-
-/* Left Column Card Wrapper */
-.col-md-7 {
+/* Left Column: Room Details Card */
+.room-info-card {
     background-color: #241410;
     color: #f8f5f0;
     padding: 2rem;
@@ -56,10 +26,15 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     width: calc(58.3333% - 2rem);
     margin: 0 1rem;
+    box-sizing: border-box;
 }
 
-/* Badges */
-.badge {
+/* Theme & Difficulty Badges */
+.room-badges {
+    margin-bottom: 0.5rem;
+}
+
+.room-badge {
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 700;
@@ -70,52 +45,46 @@
     margin-right: 0.4rem;
 }
 
-.badge.bg-dark {
+.room-badge-theme {
     background-color: #3d241c;
     color: #e09f3e;
     border: 1px solid #e09f3e;
 }
 
-.badge.bg-danger {
+.room-badge-difficulty {
     background-color: #9e2a2b;
     color: #ffffff;
 }
 
-/* Room Title */
-.col-md-7 h2 {
+/* Room Title & Cover Image */
+.room-title {
     font-size: 2rem;
     font-weight: 800;
     color: #e09f3e;
     margin: 0.75rem 0 1rem 0;
 }
 
-/* Room Image */
-.img-fluid {
+.room-cover-image {
     width: 100%;
     max-height: 360px;
     object-fit: cover;
     display: block;
-}
-
-.rounded {
     border-radius: 10px;
-}
-
-.col-md-7 img {
+    margin-bottom: 1rem;
     border: 1px solid #3d241c;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
 }
 
-/* Storyline */
-.lead {
+/* Storyline Description */
+.room-storyline {
     color: #c4b5a5;
     font-size: 1.02rem;
     line-height: 1.65;
     margin: 1rem 0 1.5rem 0;
 }
 
-/* Specifications List */
-.list-group {
+/* Room Specifications List */
+.room-specs-list {
     list-style: none;
     padding: 0;
     margin: 0 0 1.5rem 0;
@@ -124,7 +93,7 @@
     border: 1px solid #3d241c;
 }
 
-.list-group-item {
+.room-spec-item {
     padding: 0.9rem 1.15rem;
     background-color: #1a0d0a;
     color: #f8f5f0;
@@ -132,16 +101,16 @@
     font-size: 0.95rem;
 }
 
-.list-group-item:last-child {
+.room-spec-item:last-child {
     border-bottom: none;
 }
 
-.list-group-item strong {
+.room-spec-item strong {
     color: #e09f3e;
 }
 
-/* Back Button */
-.btn {
+/* Back to Rooms Button */
+.btn-back-rooms {
     display: inline-block;
     text-align: center;
     text-decoration: none;
@@ -151,25 +120,29 @@
     border-radius: 8px;
     border: none;
     cursor: pointer;
+    background-color: #4a3b36;
+    color: #ffffff;
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.btn:active {
-    transform: scale(0.98);
-}
-
-.btn-secondary {
-    background-color: #4a3b36;
-    color: #ffffff;
-}
-
-.btn-secondary:hover {
+.btn-back-rooms:hover {
     background-color: #635049;
     color: #ffffff;
 }
 
-/* Right Column: Booking Card */
-.col-md-5 .card {
+.btn-back-rooms:active {
+    transform: scale(0.98);
+}
+
+/* Right Column: Booking Form Card */
+.room-booking-column {
+    width: 41.6667%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    box-sizing: border-box;
+}
+
+.room-booking-card {
     background-color: #241410;
     color: #f8f5f0;
     border: 1px solid #3d241c;
@@ -180,7 +153,7 @@
     top: 1.5rem;
 }
 
-.col-md-5 h4 {
+.booking-card-title {
     color: #e09f3e;
     font-size: 1.4rem;
     font-weight: 800;
@@ -190,12 +163,16 @@
     border-bottom: 1px solid #3d241c;
 }
 
-/* Form Elements */
-.col-md-5 form p {
+/* Form Inputs & Labels */
+.booking-form-fields {
     margin-bottom: 1rem;
 }
 
-.col-md-5 form label {
+.booking-form p {
+    margin-bottom: 1rem;
+}
+
+.booking-form label {
     display: block;
     font-weight: 600;
     color: #f8f5f0;
@@ -203,9 +180,9 @@
     font-size: 0.92rem;
 }
 
-.col-md-5 form input,
-.col-md-5 form select,
-.col-md-5 form textarea {
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
     width: 100%;
     padding: 0.7rem 0.85rem;
     border: 1px solid #3d241c;
@@ -217,33 +194,50 @@
     transition: border-color 0.2s ease;
 }
 
-.col-md-5 form input:focus,
-.col-md-5 form select:focus,
-.col-md-5 form textarea:focus {
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
     outline: none;
     border-color: #e09f3e;
 }
 
 /* Submit Button */
-.w-100 {
+.btn-add-to-cart {
+    display: block;
     width: 100%;
-}
-
-.btn-success {
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
     background-color: #2b9348;
     color: #ffffff;
     padding: 0.8rem 1.2rem;
     font-size: 1rem;
     font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.btn-success:hover {
+.room-description-heading {
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #e09f3e;
+    margin: 1.25rem 0 0.4rem 0;
+}
+
+.btn-add-to-cart:hover {
     background-color: #38b000;
     color: #ffffff;
 }
 
+.btn-add-to-cart:active {
+    transform: scale(0.98);
+}
+
 /* Validation Error Alert */
-.alert-danger {
+.booking-error-alert {
     background-color: #9e2a2b;
     color: #ffffff;
     border-radius: 8px;
@@ -254,17 +248,17 @@
 
 /* Responsive Design */
 @media (max-width: 820px) {
-    .col-md-7 {
+    .room-info-card {
         width: 100%;
         margin: 0 0 1.5rem 0;
     }
 
-    .col-md-5 {
+    .room-booking-column {
         width: 100%;
         padding: 0;
     }
 
-    .col-md-5 .card {
+    .room-booking-card {
         position: static;
     }
 }

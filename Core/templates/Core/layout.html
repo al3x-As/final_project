@@ -29,7 +29,7 @@
     <body>
         <nav class="navbar">
             <div class="navbar-container">
-                <a href="{% url 'Core:home'%}" class="navbar-logo"><i class="bi bi-door-closed"></i> EscapeVerse </a>
+                <a href="{% url 'Core:home' %}" class="navbar-logo"><i class="bi bi-door-closed"></i> EscapeVerse </a>
 
                 <button class="navbar-toggle" aria-label="Toggle navigation menu">
                     <span class="bar"></span>
@@ -40,14 +40,55 @@
                 <ul class="navbar-menu">
                     <li><a href="{% url 'Core:home' %}">Home</a></li>
                     <li><a href="{% url 'Core:about' %}">About</a></li>
-                    <li><a href="{% url 'rooms:rooms' %}">Rooms</a></li>                    
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-dropdown">
+                            <a href="{% url 'rooms:rooms' %}">
+                                Rooms <i class="bi bi-chevron-down" style="font-size: 0.75rem;"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="{% url 'rooms:rooms' %}">All Rooms</a></li>
+                                <li><a href="{% url 'rooms:reviews' %}">Reviews</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'rooms:rooms' %}">Rooms</a></li>
+                    {% endif %}
+
                     <li><a href="{% url 'Core:contact' %}">Contact</a></li>
+
                     <li>
                         <div class="dark-lightmode" title="Toggle Theme">
                             <i class="bi bi-moon-fill moon"></i>
                             <i class="bi bi-sun sun"></i>
                         </div>
                     </li>
+
+                    {% if user.is_authenticated %}
+                        <li>
+                            <a href="{% url 'rooms:view_cart' %}" title="Cart" aria-label="Cart">
+                                <i class="bi bi-cart" style="font-size: 1.2rem;"></i>
+                            </a>
+                        </li>
+
+                        <li class="nav-dropdown">
+                            <a href="{% url 'register:profile' %}" title="Profile" aria-label="Profile">
+                                <i class="bi bi-person-circle" style="font-size: 1.25rem;"></i>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-right">
+                                <li><a href="{% url 'register:profile' %}">My Profile ({{ user.username }})</a></li>
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-logout-btn">Log Out</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register:register' %}">Register</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </nav>

@@ -16,9 +16,6 @@ def about(request):
     return render(request, 'Core/about.html')
 
 
-
-
-
 def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST) 

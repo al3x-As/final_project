@@ -6,19 +6,19 @@
 {% endblock %}
 
 {% block content %}
-<div class="container my-4">
-    <h2 class="mb-4">Your Escape Room Cart</h2>
+<div class="cart-page-container">
+    <h2 class="cart-page-title">Your Escape Room Cart</h2>
 
     {% if cart %}
-        <table class="table table-striped bg-white shadow-sm">
-            <thead class="table-dark">
+        <table class="cart-items-table">
+            <thead>
                 <tr>
                     <th>Escape Room</th>
                     <th>Date</th>
                     <th>Time Slot</th>
                     <th>Players</th>
                     <th>Total Price</th>
-                    <th>Action</th>
+                    <th>Delete</th>
                 </tr>
             </thead>
             <tbody>
@@ -30,8 +30,8 @@
                     <td>{{ item.players }}</td>
                     <td>${{ item.total_price }}</td>
                     <td>
-                        <a href="{% url 'rooms:remove_from_cart' forloop.counter0 %}" class="btn btn-sm btn-danger btn-remove">
-                            Remove
+                        <a href="{% url 'rooms:remove_from_cart' forloop.counter0 %}" class="btn-delete-item" title="Remove booking" aria-label="Remove booking">
+                            <i class="bi bi-trash3-fill"></i>
                         </a>
                     </td>
                 </tr>
@@ -39,15 +39,22 @@
             </tbody>
         </table>
 
-        <h4 class="text-end">Grand Total: ${{ grand_total }}</h4>
+        <div class="cart-summary-bar">
+            <a href="{% url 'rooms:clear_cart' %}" class="btn-clear-cart">Clear Cart</a>
+            <h4 class="cart-grand-total">Grand Total: ${{ grand_total }}</h4>
+        </div>
 
-        <div class="d-flex justify-content-between align-items-center mt-3 cart-actions">
-            <a href="{% url 'rooms:rooms' %}" class="btn btn-primary">Browse More Rooms</a>
-            <a href="{% url 'rooms:clear_cart' %}" class="btn btn-outline-danger btn-clear">Clear Cart</a>
+        <div class="cart-footer-actions">
+            <a href="{% url 'rooms:rooms' %}" class="btn-browse-rooms">&larr; Browse More Rooms</a>
+            <a href="#" class="btn-proceed-payment">
+                <i class="bi bi-credit-card"></i> Proceed to Payment
+            </a>
         </div>
     {% else %}
-        <p>Your booking cart is empty.</p>
-        <a href="{% url 'rooms:rooms' %}" class="btn btn-primary">Explore Escape Rooms</a>
+        <div class="empty-cart-box">
+            <p>Your booking cart is empty.</p>
+            <a href="{% url 'rooms:rooms' %}" class="btn-browse-rooms">Explore Escape Rooms</a>
+        </div>
     {% endif %}
 </div>
 {% endblock %}

@@ -1,0 +1,22 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'Core/css/home.css' %}">
+{% endblock %}
+
+{% block tittle %}
+    register page
+{% endblock %}
+
+{% block content %}
+    <form method="POST" class="form-group">
+        {% csrf_token %}
+
+        {{ form }}
+
+        <button type="submit">Register</button>
+    </form>
+{% endblock %}

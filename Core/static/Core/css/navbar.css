@@ -77,8 +77,19 @@ body.dark {
     padding: 0;
 }
 
+.navbar-menu .nav-item,
+.navbar-menu li {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Top-level navbar links */
 .navbar-menu li a {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     text-decoration: none;
     color: #f3efe6;
     font-size: 15px;
@@ -123,6 +134,92 @@ body.dark {
     height: 6px;
 }
 
+/* Rotate chevron smoothly on hover */
+.nav-dropdown a .bi-chevron-down {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.nav-dropdown:hover a .bi-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Dropdown container & floating panel */
+.nav-dropdown {
+    position: relative;
+}
+
+.navbar-menu .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 195px;
+    background: linear-gradient(180deg, #2a0a10 0%, #1e060b 100%);
+    border: 1px solid rgba(212, 163, 89, 0.45);
+    border-radius: 8px;
+    padding: 8px 0;
+    margin: 0;
+    list-style: none;
+    z-index: 1000;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+}
+
+.navbar-menu .dropdown-menu-right {
+    left: auto;
+    right: 0;
+}
+
+.navbar-menu .nav-dropdown:hover .dropdown-menu,
+.navbar-menu .nav-dropdown:focus-within .dropdown-menu {
+    display: block;
+}
+
+.navbar-menu .dropdown-menu li {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar-menu .dropdown-menu li a::before {
+    display: none;
+}
+
+.navbar-menu .dropdown-menu li a,
+.navbar-menu .dropdown-logout-btn {
+    display: block;
+    width: 100%;
+    padding: 10px 18px;
+    color: #f3efe6;
+    text-decoration: none;
+    text-align: left;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-menu .dropdown-menu li a:hover,
+.navbar-menu .dropdown-logout-btn:hover {
+    background-color: rgba(212, 163, 89, 0.14);
+    color: #d4a359;
+}
+
+/* Subtle gold divider above Log Out */
+.navbar-menu .dropdown-menu li:last-child form {
+    border-top: 1px solid rgba(212, 163, 89, 0.25);
+    margin-top: 4px;
+    padding-top: 4px;
+}
+
+/* Dark/Light mode toggle */
 .dark-lightmode {
     position: relative;
     width: 40px;
@@ -162,6 +259,7 @@ body:not(.dark) .dark-lightmode .sun {
     display: none;
 }
 
+/* Mobile hamburger toggle */
 .navbar-toggle {
     display: none;
     padding: 9px 10px;
@@ -197,7 +295,7 @@ body:not(.dark) .dark-lightmode .sun {
         border-bottom: 1px solid rgba(212, 163, 89, 0.3);
         flex-direction: column;
         align-items: flex-start;
-        gap: 1.5rem;
+        gap: 1.2rem;
         position: absolute;
         min-height: 60vh;
         width: 260px;
@@ -209,6 +307,25 @@ body:not(.dark) .dark-lightmode .sun {
 
     .navbar-container .navbar-menu.active {
         display: flex;
+    }
+
+    .navbar-menu li {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .navbar-menu .dropdown-menu {
+        position: static;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.25);
+        border: none;
+        border-left: 2px solid rgba(212, 163, 89, 0.4);
+        border-radius: 0;
+        box-shadow: none;
+        margin-top: 4px;
+        margin-left: 12px;
+        padding: 4px 0;
     }
 
     .navbar-toggle {

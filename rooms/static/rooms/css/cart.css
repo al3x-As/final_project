@@ -1,159 +1,165 @@
-/* =========================================
-   ESCAPE ROOM CART PAGE
-   EscapeVerse Espresso & Gold Theme
-========================================= */
-
-/* Cart Container */
-.container.my-4 {
-    max-width: 1140px;
-    margin: 2rem auto;
+.cart-page-container {
+    max-width: 1000px;
+    margin: 2.5rem auto;
     padding: 0 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.mb-4 {
+.cart-page-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #1a0d0a;
     margin-bottom: 1.5rem;
 }
 
-/* Cart Heading */
-.container.my-4 h2 {
-    color: #1a0d0a;
-    font-size: 2rem;
-    font-weight: 800;
-    margin: 0 0 1.5rem 0;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid #3d241c;
+body.dark .cart-page-title {
+    color: #f3efe6;
 }
 
 /* Cart Table */
-.container.my-4 .table {
+.cart-items-table {
     width: 100%;
+    border-collapse: collapse;
     background-color: #241410;
     color: #f8f5f0;
     border-radius: 12px;
     overflow: hidden;
-    border-collapse: collapse;
-    border: 1px solid #3d241c;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
 }
 
-/* Table Header */
-.container.my-4 .table thead th {
+.cart-items-table thead {
     background-color: #1a0d0a;
     color: #e09f3e;
-    text-align: left;
-    padding: 1rem 1.25rem;
-    font-size: 0.9rem;
-    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-bottom: 2px solid #3d241c;
-    white-space: nowrap;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
 }
 
-/* Table Body */
-.container.my-4 .table tbody td {
-    padding: 1rem 1.25rem;
-    vertical-align: middle;
-    color: #f8f5f0;
-    font-size: 0.95rem;
+.cart-items-table th,
+.cart-items-table td {
+    padding: 1rem 1.15rem;
+    text-align: left;
     border-bottom: 1px solid #3d241c;
 }
 
-/* Alternating Rows */
-.container.my-4 .table-striped tbody tr:nth-of-type(odd) {
-    background-color: #2b1813;
+.cart-items-table tbody tr:hover {
+    background-color: #2e1914;
 }
 
-/* Row Hover */
-.container.my-4 .table tbody tr:hover {
-    background-color: #361f18;
+/* Red Trash Icon */
+.btn-delete-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #e63946;
+    font-size: 1.15rem;
+    text-decoration: none;
+    padding: 0.35rem;
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-delete-item:hover {
+    color: #ff4d5a;
+    background-color: rgba(230, 57, 70, 0.15);
+    transform: scale(1.1);
+}
+
+/* Summary Row: Small Clear Cart Button & Grand Total */
+.cart-summary-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(61, 36, 28, 0.25);
+}
+
+.btn-clear-cart {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: #e63946;
+    background-color: transparent;
+    border: 1px solid #e63946;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-clear-cart:hover {
+    background-color: #e63946;
+    color: #ffffff;
+}
+
+.cart-grand-total {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #1a0d0a;
+    margin: 0;
+}
+
+body.dark .cart-grand-total {
+    color: #e09f3e;
+}
+
+/* Bottom Navigation & Payment Actions */
+.cart-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+}
+
+.btn-browse-rooms {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    background-color: #4a3b36;
+    color: #ffffff;
+    border-radius: 8px;
     transition: background-color 0.2s ease;
 }
 
-.container.my-4 .table tbody tr:last-child td {
-    border-bottom: none;
+.btn-browse-rooms:hover {
+    background-color: #635049;
 }
 
-/* Grand Total */
-.text-end {
-    text-align: right;
-}
-
-.container.my-4 h4.text-end {
-    margin: 1.5rem 0;
-    padding: 1.2rem 1.5rem;
-    background-color: #241410;
-    color: #e09f3e;
-    border: 1px solid #3d241c;
-    border-radius: 12px;
-    font-size: 1.4rem;
-    font-weight: 800;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-
-/* Action Button */
-.btn {
-    display: inline-block;
-    text-align: center;
-    text-decoration: none;
+.btn-proceed-payment {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.6rem;
+    font-size: 1rem;
     font-weight: 700;
-    font-size: 0.95rem;
-    padding: 0.75rem 1.4rem;
+    text-decoration: none;
+    background-color: #2b9348;
+    color: #ffffff;
     border-radius: 8px;
-    border: none;
-    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(43, 147, 72, 0.3);
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.btn:active {
-    transform: scale(0.98);
+.btn-proceed-payment:hover {
+    background-color: #38b000;
+    transform: translateY(-2px);
 }
 
-.container.my-4 .btn-primary {
-    background-color: #e09f3e;
-    color: #1a0d0a;
-}
-
-.container.my-4 .btn-primary:hover {
-    background-color: #f3b552;
-    color: #1a0d0a;
-}
-
-/* Empty Cart Message */
-.container.my-4 > p {
+/* Empty Cart State */
+.empty-cart-box {
     background-color: #241410;
-    color: #c4b5a5;
-    border: 1px solid #3d241c;
-    padding: 2.25rem 1.5rem;
+    color: #f8f5f0;
+    padding: 2.5rem;
     border-radius: 12px;
+    border: 1px solid #3d241c;
     text-align: center;
-    font-size: 1.05rem;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    margin-bottom: 1.5rem;
 }
 
-/* Responsive Table */
-@media (max-width: 768px) {
-    .container.my-4 h2 {
-        font-size: 1.65rem;
-    }
-
-    .container.my-4 .table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    .container.my-4 .table thead th,
-    .container.my-4 .table tbody td {
-        padding: 0.85rem 1rem;
-        font-size: 0.88rem;
-    }
-
-    .container.my-4 .btn-primary {
-        width: 100%;
-        box-sizing: border-box;
-    }
+.empty-cart-box p {
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
 }

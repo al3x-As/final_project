@@ -114,3 +114,6 @@ def remove_from_cart(request, item_index):
 def clear_cart(request):
     request.session["cart"] = []
     return redirect(reverse("rooms:view_cart"))
+
+def reviews(request):
+    return render(request, "rooms/reviews.html")

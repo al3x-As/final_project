@@ -1,143 +1,122 @@
-/* ===== Layout & Spacing ===== */
-.container {
+/* ===== Page Layout & Header ===== */
+.rooms-catalog-page {
     max-width: 1140px;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-.my-4 {
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-}
-
-.mb-2 {
-    margin-bottom: 0.5rem;
-}
-
-.mb-4 {
+.rooms-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 1.5rem;
 }
 
-.mt-3 {
-    margin-top: 1rem;
-}
-
-.mt-auto {
-    margin-top: auto;
-}
-
-/* ===== Flexbox Utilities ===== */
-.d-flex {
-    display: flex;
-}
-
-.flex-column {
-    flex-direction: column;
-}
-
-.justify-content-between {
-    justify-content: space-between;
-}
-
-.align-items-center {
-    align-items: center;
-}
-
-/* ===== Page Header & Cart Button ===== */
-.container h1 {
+.rooms-page-title {
     color: #1a0d0a;
     font-size: 2rem;
     font-weight: 800;
     margin: 0;
 }
 
-.btn-outline-dark {
+body.dark .rooms-page-title {
+    color: #f3efe6;
+}
+
+.btn-header-cart {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
     background-color: #1a0d0a;
     color: #e09f3e;
     border: 1.5px solid #e09f3e;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-.btn-outline-dark:hover {
+.btn-header-cart:hover {
     background-color: #e09f3e;
     color: #1a0d0a;
 }
 
+.btn-header-cart:active {
+    transform: scale(0.98);
+}
+
 /* ===== Grid System ===== */
-.row {
+.rooms-grid {
     display: flex;
     flex-wrap: wrap;
     margin-left: -0.75rem;
     margin-right: -0.75rem;
 }
 
-.col-md-4 {
+.room-grid-column {
     width: 33.3333%;
     padding-left: 0.75rem;
     padding-right: 0.75rem;
+    margin-bottom: 1.5rem;
     box-sizing: border-box;
 }
 
 @media (max-width: 992px) {
-    .col-md-4 {
+    .room-grid-column {
         width: 50%;
     }
 }
 
 @media (max-width: 650px) {
-    .col-md-4 {
+    .room-grid-column {
         width: 100%;
     }
 }
 
 /* ===== Escape Room Cards ===== */
-.card {
+.room-card {
     background-color: #241410;
     color: #f8f5f0;
     border: 1px solid #3d241c;
     border-radius: 12px;
     overflow: hidden;
+    height: 100%;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.card:hover {
+.room-card:hover {
     transform: translateY(-6px);
     border-color: #e09f3e;
     box-shadow: 0 12px 28px rgba(26, 13, 10, 0.35);
 }
 
-.h-100 {
-    height: 100%;
-}
-
-.shadow-sm {
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-}
-
-.card-img-top {
+.room-card-image {
     width: 100%;
     height: 200px;
     object-fit: cover;
     border-bottom: 1px solid #3d241c;
 }
 
-.card-body {
+.room-card-body {
     padding: 1.4rem;
     flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-.card-title {
+.room-card-title {
     font-size: 1.35rem;
     font-weight: 700;
     color: #e09f3e;
     margin: 0 0 0.6rem 0;
 }
 
-.card-text {
+.room-card-description {
     color: #c4b5a5;
     font-size: 0.95rem;
     line-height: 1.5;
@@ -145,7 +124,11 @@
 }
 
 /* ===== Badges ===== */
-.badge {
+.room-card-badges {
+    margin-bottom: 0.5rem;
+}
+
+.room-badge {
     display: inline-block;
     font-size: 0.75rem;
     font-weight: 700;
@@ -156,43 +139,46 @@
     margin-right: 0.35rem;
 }
 
-.bg-dark {
+.room-badge-theme {
     background-color: #3d241c;
     color: #e09f3e;
     border: 1px solid #e09f3e;
 }
 
-.bg-danger {
+.room-badge-difficulty {
     background-color: #9e2a2b;
     color: #ffffff;
 }
 
-.bg-secondary {
+.room-badge-duration {
     background-color: #333333;
     color: #e0e0e0;
 }
 
 /* ===== Specs List ===== */
-.list-unstyled {
+.room-card-specs {
     list-style: none;
     padding: 0.75rem 0;
+    margin-top: auto;
     margin-bottom: 0;
     border-top: 1px solid #3d241c;
     border-bottom: 1px solid #3d241c;
     display: flex;
     justify-content: space-between;
-}
-
-.small {
     font-size: 0.88rem;
-}
-
-.text-muted {
     color: #f8f5f0;
 }
 
 /* ===== Action Buttons ===== */
-.btn {
+.room-card-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.btn-see-more,
+.btn-quick-add {
     display: inline-block;
     text-align: center;
     text-decoration: none;
@@ -200,38 +186,44 @@
     font-size: 0.92rem;
     padding: 0.6rem 1.1rem;
     border-radius: 8px;
+    border: none;
     cursor: pointer;
+    flex: 1;
     transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.btn:active {
+.btn-see-more:active,
+.btn-quick-add:active {
     transform: scale(0.98);
 }
 
-.card-body .d-flex.justify-content-between {
-    gap: 0.75rem;
-}
-
-.btn-primary {
+.btn-see-more {
     background-color: #e09f3e;
     color: #1a0d0a;
-    border: none;
-    flex: 1;
 }
 
-.btn-primary:hover {
+.btn-see-more:hover {
     background-color: #f3b552;
     color: #1a0d0a;
 }
 
-.btn-success {
+.btn-quick-add {
     background-color: #2b9348;
     color: #ffffff;
-    border: none;
-    flex: 1;
 }
 
-.btn-success:hover {
+.btn-quick-add:hover {
     background-color: #38b000;
     color: #ffffff;
+}
+
+/* ===== Empty State ===== */
+.no-rooms-message {
+    padding: 1.5rem;
+    color: #4a3b36;
+    font-size: 1.05rem;
+}
+
+body.dark .no-rooms-message {
+    color: #c4b5a5;
 }
