@@ -62,11 +62,15 @@ body {
    SHARED CONTAINER & SECTION HEADERS
 ========================================= */
 .page-container {
-    width: 100%;
-    max-width: 1200px;
+    display: flex;
+    justify-content: center; /* Centers 3 cards or 4 cards automatically */
+    align-items: stretch;
+    flex-wrap: wrap;         /* Wraps cleanly on smaller screens */
+    gap: 24px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 24px;
 }
+
 
 .section-header {
     text-align: center;

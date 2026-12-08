@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 # Create your models here.
 class EscapeRoom(models.Model):
@@ -9,8 +10,16 @@ class EscapeRoom(models.Model):
         
     ]
 
+    THEME_CHOICES = [
+        ('Horror', 'Horror'),
+        ('Mystery', 'Mystery'),
+        ('Sci-Fi', 'Sci-Fi'),
+        ('Adventure', 'Adventure'),
+        ('Historical', 'Historical'),
+    ]
+
     title = models.CharField(max_length=50)
-    theme = models.CharField(max_length=50, default="Mystery")
+    theme = models.CharField(max_length=50, choices=THEME_CHOICES)
     story = models.TextField()
     difficulty = models.CharField(max_length=30, choices=DIFFICULTY_CHOICES)
     duration_minutes = models.IntegerField()
@@ -24,3 +33,20 @@ class EscapeRoom(models.Model):
         return f"{self.title}: {self.theme} ({self.difficulty}"
 
 
+class Review(models.Model):
+    RATING_CHOICES = [
+        (5, '5 - Amazing'),
+        (4, '4 - Great'),
+        (3, '3 - Good'),
+        (2, '2 - Fair'),
+        (1, '1 - Poor'),
+    ]
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="reviews")
+    room = models.ForeignKey(EscapeRoom, on_delete=models.CASCADE, related_name="reviews")
+    rating = models.IntegerField(choices=RATING_CHOICES, default=5)
+    comment = models.TextField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user.username} - {self.room} ({self.rating}/5)"

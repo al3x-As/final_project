@@ -14,8 +14,16 @@
         </a>
     </div>
 
+    <form method="get">
+        {% csrf_token %}
+
+        {{ filter.form.as_p }}
+
+        <button type="submit"> Filter </button>
+    </form>
+
     <div class="rooms-grid">
-        {% for room in rooms %}
+        {% for room in filter.qs %}
         <div class="room-grid-column">
             <div class="room-card">
                 {% if room.image_url %}
@@ -30,11 +38,11 @@
                     </div>
 
                     <h5 class="room-card-title">{{ room.title }}</h5>
-                    <p class="room-card-description">{{ room.storyline|truncatewords:20 }}</p>
+                    <p class="room-card-description">{{ room.story|truncatewords:20 }}</p>
 
                     <ul class="room-card-specs">
                         <li><strong>Team Size:</strong> {{ room.min_players }}–{{ room.max_players }} players</li>
-                        <li><strong>Price:</strong> ${{ room.price_per_person }} / person</li>
+                        <li><strong>Price:</strong> ${{ room.price_per_player }} / person</li>
                     </ul>
 
                     <div class="room-card-actions">
@@ -49,7 +57,7 @@
             </div>
         </div>
         {% empty %}
-            <p class="no-rooms-message">No escape rooms are currently available.</p>
+            <p>No escape rooms found matching your selection.</p>
         {% endfor %}
     </div>
 </div>

@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django import forms
 
 class ContactForm(forms.Form):
@@ -25,6 +25,7 @@ def contact(request):
             lname = form.cleaned_data['lname']
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
+            return redirect("Core:contact")
         else:
             form = ContactForm()
     else:
