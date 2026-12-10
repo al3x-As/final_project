@@ -4,7 +4,7 @@ from django.urls import reverse
 from .models import EscapeRoom
 from .models import Review
 from .filters import RoomFilter
-
+from django.http import HttpResponseRedirect 
 
 class EscapeRoomBookingForm(forms.Form):
     TIME_SLOTS = [
@@ -53,80 +53,65 @@ def rooms(request):
     available_rooms = EscapeRoom.objects.filter(is_available=True)
 
     rooms_filter = RoomFilter(request.GET, queryset=available_rooms)
-
   
     return render(request, "rooms/rooms.html", {'filter': rooms_filter})
 
-def room_detail(request, room_id):
-    room = EscapeRoom.objects.get(pk=room_id)
-    error_message = None
 
-    if request.method == "POST":
+def room_detail(request, room_id):
+    room = EscapeRoom.objects.get(id=room_id)
+
+    if request.method == 'POST':
         form = EscapeRoomBookingForm(request.POST)
         if form.is_valid():
+            if "cart" not in request.session:
+                request.session["cart"] = []
+
+            date = form.cleaned_data["date"]
+            time_slot = form.cleaned_data["time_slot"]
             players = form.cleaned_data["players"]
 
-            if players < room.min_players or players > room.max_players:
-                error_message = f"This room requires between {room.min_players} and {room.max_players} players."
-            else:
-                if "cart" not in request.session:
-                    request.session["cart"] = []
+            request.session["cart"] += [{
+                "title": room.title,
+                "date": str(date),
+                "time_slot": time_slot,
+                "players": players,
+                "total_price": room.price_per_player * players,
+            }]
+            return HttpResponseRedirect(reverse("rooms:view_cart"))
 
-                date_str = str(form.cleaned_data["date"])
-                time_slot = form.cleaned_data["time_slot"]
-                total_price = room.price_per_player * players
-
-                cart = request.session["cart"]
-                cart.append({
-                    "room_id": room.id,
-                    "title": room.title,
-                    "date": date_str,
-                    "time_slot": time_slot,
-                    "players": players,
-                    "total_price": total_price
-                })
-                request.session["cart"] = cart
-                return redirect(reverse("rooms:view_cart"))
+        else:            
+            return render(request, "rooms/room_detail.html", {
+                "room": room,
+                "form": form
+            })
     else:
         form = EscapeRoomBookingForm(initial={"players": room.min_players})
+        return render(request, "rooms/room_detail.html", {
+            "room": room,
+            "form": form
+        })
 
-    return render(request, "rooms/room_detail.html", {
-        "room": room,
-        "form": form,
-        "error_message": error_message
-    })
 
-def quick_add_to_cart(request, room_id):
-    room = EscapeRoom.objects.get(pk=room_id)
+def view_cart(request):
     if "cart" not in request.session:
         request.session["cart"] = []
 
     cart = request.session["cart"]
-    cart.append({
-        "room_id": room.id,
-        "title": room.title,
-        "date": "To be scheduled",
-        "time_slot": "Next Available",
-        "players": room.min_players,
-        "total_price": room.price_per_player * room.min_players
-    })
-    request.session["cart"] = cart
-    return redirect(reverse("rooms:view_cart"))
-
-def view_cart(request):
-    cart = request.session.get("cart", [])
-    grand_total = sum(item["total_price"] for item in cart)
+    grand_total = sum(item.get("total_price", 0) for item in cart)
     return render(request, "rooms/cart.html", {
         "cart": cart,
         "grand_total": grand_total
     })
 
 def remove_from_cart(request, item_index):
-    cart = request.session.get("cart", [])
-    if 0 <= item_index < len(cart):
-        cart.pop(item_index)
-        request.session["cart"] = cart
-    return redirect(reverse("rooms:view_cart"))
+    if "cart" not in request.session:
+        request.session["cart"] = []
+
+    if 0 <= item_index < len(request.session["cart"]):
+        del request.session["cart"][item_index]
+        request.session.modified = True
+
+    return HttpResponseRedirect(reverse("rooms:view_cart"))
 
 
 def clear_cart(request):
@@ -155,5 +140,3 @@ def reviews(request):
         "reviews": Review.objects.all().order_by("-created_at")
     })
 
-def payment(request):
-    return render(request, "rooms/payment.html", {"payment": payment})

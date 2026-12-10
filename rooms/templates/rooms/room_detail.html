@@ -38,9 +38,6 @@
             <div class="room-booking-card">
                 <h4 class="booking-card-title">Reserve Your Session</h4>
 
-                {% if error_message %}
-                    <div class="booking-error-alert">{{ error_message }}</div>
-                {% endif %}
 
                 <form action="{% url 'rooms:room_detail' room.id %}" method="post" class="booking-form">
                     {% csrf_token %}
