@@ -1,0 +1,132 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-container">
+
+        <!-- Hero Header -->
+        <div class="dashboard-hero">
+            <div>
+                <div class="hero-badges">
+                    <span class="pill-gold">PLAYER PROFILE</span>
+                    <span class="pill-crimson">ESCAPEVERSE MEMBER</span>
+                </div>
+                <h2 class="dashboard-title">Welcome, {{ request.user.first_name|default:request.user.username }}</h2>
+                <p class="dashboard-subtitle">View your account details, active cart bookings, reviews, and recently visited rooms.</p>
+            </div>
+            <a href="{% url 'rooms:rooms' %}" class="btn-hero-back">&larr; Back to All Rooms</a>
+        </div>
+
+        <!-- 4-Card Balanced Grid -->
+        <div class="dashboard-grid">
+
+            <!-- 1. Profile Information -->
+            <div class="dashboard-card">
+                <div>
+                    <div class="card-header">
+                        <h3><i class="bi bi-person-badge"></i> Profile Information</h3>
+                        <span class="card-tag">Account</span>
+                    </div>
+
+                    <ul class="dossier-table">
+                        <li>
+                            <span class="dossier-key">Username</span>
+                            <span class="dossier-val">{{ request.user.username }}</span>
+                        </li>
+                        <li>
+                            <span class="dossier-key">First Name</span>
+                            <span class="dossier-val">{{ request.user.first_name|default:"Not set" }}</span>
+                        </li>
+                        <li>
+                            <span class="dossier-key">Last Name</span>
+                            <span class="dossier-val">{{ request.user.last_name|default:"Not set" }}</span>
+                        </li>
+                        <li>
+                            <span class="dossier-key">Email</span>
+                            <span class="dossier-val">{{ request.user.email|default:"Not set" }}</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="{% url 'dashboard:edit_profile' %}" class="btn-action-emerald">Edit Profile</a>
+            </div>
+
+            <!-- 2. Active Cart Reservations -->
+            <div class="dashboard-card">
+                <div>
+                    <div class="card-header">
+                        <h3><i class="bi bi-cart-check"></i> Active Reservations</h3>
+                        <span class="card-tag">Cart ({{ cart_items|length }})</span>
+                    </div>
+
+                    <ul class="activity-feed">
+                        {% for item in cart_items %}
+                            <li>
+                                <span class="activity-link">{{ item.title }}</span>
+                                <span class="activity-sub">{{ item.date }} at {{ item.time_slot }} • {{ item.players }} Players • ${{ item.total_price }}</span>
+                            </li>
+                        {% empty %}
+                            <li class="empty-state">No rooms currently in your cart.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                {% if cart_items %}
+                    <a href="{% url 'rooms:view_cart' %}" class="btn-action-emerald">Proceed to Cart</a>
+                {% else %}
+                    <a href="{% url 'rooms:rooms' %}" class="btn-action-dark">Explore Rooms</a>
+                {% endif %}
+            </div>
+
+            <!-- 3. Escape Room Reviews -->
+            <div class="dashboard-card">
+                <div>
+                    <div class="card-header">
+                        <h3><i class="bi bi-star-fill"></i> My Room Reviews</h3>
+                        <span class="card-tag">{{ user_reviews|length }} Total</span>
+                    </div>
+
+                    <ul class="activity-feed">
+                        {% for review in user_reviews %}
+                            <li>
+                                <span class="activity-link">{{ review.room.title }} — {{ review.rating }}/5 ★</span>
+                                <span class="activity-sub">"{{ review.comment }}" • {{ review.created_at|date:"M d, Y" }}</span>
+                            </li>
+                        {% empty %}
+                            <li class="empty-state">You haven't reviewed any escape rooms yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <a href="{% url 'rooms:reviews' %}" class="btn-action-dark">Write a Review</a>
+            </div>
+
+            <!-- 4. Recently Viewed Rooms -->
+            <div class="dashboard-card">
+                <div>
+                    <div class="card-header">
+                        <h3><i class="bi bi-clock-history"></i> Recently Viewed</h3>
+                        <span class="card-tag">History</span>
+                    </div>
+
+                    <ul class="activity-feed">
+                        {% for room in recently_viewed_rooms %}
+                            <li>
+                                <a href="{% url 'rooms:room_detail' room.id %}" class="activity-link">{{ room.title }}</a>
+                                <span class="activity-sub">{{ room.theme }} • Difficulty: {{ room.difficulty }}</span>
+                            </li>
+                        {% empty %}
+                            <li class="empty-state">You haven't viewed any rooms recently.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <a href="{% url 'rooms:rooms' %}" class="btn-action-dark">Browse All Rooms</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -31,8 +31,12 @@ class EscapeRoomBookingForm(forms.Form):
         initial=2,
         widget=forms.NumberInput(attrs={"class": "form-control"})
     )
+    
+class AddCartForm(forms.Form):
+    room = forms.CharField(label="Add cart")
 
-class ReviewForm(forms.Form):
+
+class ReviewForm(forms.ModelForm):
     class Meta:
         model = Review
         fields = ['room', 'rating', 'comment']
@@ -60,6 +64,21 @@ def rooms(request):
 def room_detail(request, room_id):
     room = EscapeRoom.objects.get(id=room_id)
 
+    recently_viewed = request.session.get("recently_viewed", [])
+    if room_id in recently_viewed:
+        recently_viewed.remove(room_id)
+    recently_viewed.insert(0, room_id)
+    request.session["recently_viewed"] = recently_viewed[:4]
+    
+    form = EscapeRoomBookingForm(initial={"players": room.min_players})
+    return render(request, "rooms/room_detail.html", {
+                "room": room,
+                "form": form
+            })
+
+def add_to_cart(request, room_id):
+    room = EscapeRoom.objects.get(id=room_id)
+
     if request.method == 'POST':
         form = EscapeRoomBookingForm(request.POST)
         if form.is_valid():
@@ -78,18 +97,14 @@ def room_detail(request, room_id):
                 "total_price": room.price_per_player * players,
             }]
             return HttpResponseRedirect(reverse("rooms:view_cart"))
-
-        else:            
+        else:
             return render(request, "rooms/room_detail.html", {
                 "room": room,
                 "form": form
             })
     else:
-        form = EscapeRoomBookingForm(initial={"players": room.min_players})
-        return render(request, "rooms/room_detail.html", {
-            "room": room,
-            "form": form
-        })
+        return HttpResponseRedirect(reverse("rooms:room_detail", args=[room_id]))
+       
 
 
 def view_cart(request):
@@ -107,9 +122,9 @@ def remove_from_cart(request, item_index):
     if "cart" not in request.session:
         request.session["cart"] = []
 
-    if 0 <= item_index < len(request.session["cart"]):
-        del request.session["cart"][item_index]
-        request.session.modified = True
+    
+    del request.session["cart"][item_index]
+    request.session.modified = True
 
     return HttpResponseRedirect(reverse("rooms:view_cart"))
 
@@ -120,23 +135,26 @@ def clear_cart(request):
 
 
 def reviews(request):
-    if request.method == "POST" and request.user.is_authenticated:
-        room_id = request.POST.get("room")
-        rating = request.POST.get("rating")
-        comment = request.POST.get("comment")
-
-        selected_room = EscapeRoom.objects.get(id=room_id)
-        new_review = Review(
-            user=request.user,
-            room=selected_room,
-            rating=rating,
-            comment=comment
-        )
-        new_review.save()
-        return redirect("rooms:reviews")
-
+    form = ReviewForm()
+    all_reviews = Review.objects.all().order_by("-created_at")
     return render(request, "rooms/reviews.html", {
-        "rooms": EscapeRoom.objects.all(),
-        "reviews": Review.objects.all().order_by("-created_at")
+        "form": form,
+        "reviews": all_reviews
     })
 
+def add_review(request):
+    if request.method == "POST" and request.user.is_authenticated:
+        form = ReviewForm(request.POST)
+        if form.is_valid():
+            new_review = form.save(commit=False)
+            new_review.user = request.user
+            new_review.save()
+            return HttpResponseRedirect(reverse("rooms:reviews"))
+        else:
+            all_reviews = Review.objects.all().order_by("-created_at")
+            return render(request, "rooms/reviews.html", {
+                "form": form,
+                "reviews": all_reviews
+            })
+    else:
+        return HttpResponseRedirect(reverse("rooms:reviews"))

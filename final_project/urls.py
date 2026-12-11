@@ -24,4 +24,5 @@ urlpatterns = [
     path('rooms/', include('rooms.urls')),
     path('', include('register.urls')),
     path('accounts/', include("django.contrib.auth.urls")),
+    path("dashboard/", include("dashboard.urls")),
 ]

@@ -39,14 +39,11 @@
                 <h4 class="booking-card-title">Reserve Your Session</h4>
 
 
-                <form action="{% url 'rooms:room_detail' room.id %}" method="post" class="booking-form">
+                <form action="{% url 'rooms:add_to_cart' room.id %}" method="POST" class="booking-form">
                     {% csrf_token %}
-                    <div class="booking-form-fields">
-                        {{ form.as_p }}
-                    </div>
-                    <button type="submit" class="btn-add-to-cart">
-                        Add Session to Cart
-                    </button>
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn-add-to-cart" >Add to Cart</button>
                 </form>
             </div>
         </div>

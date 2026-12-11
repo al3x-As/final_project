@@ -10,36 +10,25 @@
     <div class="reviews-container">
         <h2 class="reviews-title">Player Reviews</h2>
 
-        
         {% if user.is_authenticated %}
             <div class="review-form-card">
                 <h3>Leave a Review</h3>
-                <form action="{% url 'rooms:reviews' %}" method="post" class="review-form">
+                <form action="{% url 'rooms:add_review' %}" method="post" class="review-form">
                     {% csrf_token %}
 
                     <div class="form-group">
-                        <label for="room">Select Room</label>
-                        <select name="room" id="room" class="review-input" required>
-                            {% for room in rooms %}
-                                <option value="{{ room.id }}">{{ room }}</option>
-                            {% endfor %}
-                        </select>
+                        <label for="{{ form.room.id_for_label }}">Select Room</label>
+                        {{ form.room }}
                     </div>
 
                     <div class="form-group">
-                        <label for="rating">Rating</label>
-                        <select name="rating" id="rating" class="review-input" required>
-                            <option value="5">5 - Amazing</option>
-                            <option value="4">4 - Great</option>
-                            <option value="3">3 - Good</option>
-                            <option value="2">2 - Fair</option>
-                            <option value="1">1 - Poor</option>
-                        </select>
+                        <label for="{{ form.rating.id_for_label }}">Rating</label>
+                        {{ form.rating }}
                     </div>
 
                     <div class="form-group">
-                        <label for="comment">Your Review</label>
-                        <textarea name="comment" id="comment" rows="3" class="review-textarea" placeholder="Share your escape room experience..." ></textarea>
+                        <label for="{{ form.comment.id_for_label }}">Your Review</label>
+                        {{ form.comment }}
                     </div>
 
                     <button type="submit" class="submit-review-btn">Submit Review</button>
@@ -51,7 +40,6 @@
             </p>
         {% endif %}
 
-        
         <div class="reviews-list">
             {% for review in reviews %}
                 <article class="review-card">

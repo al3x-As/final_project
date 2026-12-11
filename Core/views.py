@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from django import forms
+from django.contrib import messages
 
 class ContactForm(forms.Form):
     fname = forms.CharField(max_length=50, label="First Name *")
@@ -25,8 +26,11 @@ def contact(request):
             lname = form.cleaned_data['lname']
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
+
+            messages.success(request,'Your message has been sent successfully!')
+
             return redirect("Core:contact")
-        else:
-            form = ContactForm()
     else:
-        return render(request, 'Core/contact.html', {"form": ContactForm()})
+        form = ContactForm()
+    
+    return render(request, 'Core/contact.html', {'form': form})

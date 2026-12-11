@@ -1,0 +1,55 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/edit_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="edit-profile-page">
+    <div class="edit-profile-card">
+        <div class="edit-profile-header">
+            <span class="edit-badge">Account Settings</span>
+            <h2>Edit Profile</h2>
+            <p>Update your EscapeVerse player credentials below.</p>
+        </div>
+
+        <form action="{% url 'dashboard:edit_profile' %}" method="POST" class="profile-form">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <div class="form-errors">
+                    {{ form.errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username *:</label>
+                {{ form.username }}
+            </div>
+
+            <div class="form-row-two">
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">First Name:</label>
+                    {{ form.first_name }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}">Last Name:</label>
+                    {{ form.last_name }}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email Address:</label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save-profile">Save Changes</button>
+                <a href="{% url 'dashboard:dashboard' %}" class="btn-cancel-profile">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -76,7 +76,7 @@
 
                         <li class="nav-dropdown">
                             <div class="nav-dropdown-trigger">
-                                <a href="{% url 'register:profile' %}" title="Profile" aria-label="Profile">
+                                <a href="{% url 'dashboard:dashboard' %}" title="Profile" aria-label="Profile">
                                     <i class="bi bi-person-circle" style="font-size: 1.25rem;"></i>
                                 </a>
                                 <button type="button" class="dropdown-toggle-btn" aria-label="Toggle Profile menu" aria-expanded="false">
@@ -84,7 +84,7 @@
                                 </button>
                             </div>
                             <ul class="dropdown-menu dropdown-menu-right">
-                                <li><a href="{% url 'register:profile' %}">My Profile ({{ user.username }})</a></li>
+                                <li><a href="{% url 'dashboard:dashboard' %}">My Profile ({{ user.username }})</a></li>
                                 <li>
                                     <form action="{% url 'logout' %}" method="post" style="margin: 0;">
                                         {% csrf_token %}

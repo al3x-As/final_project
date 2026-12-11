@@ -1,0 +1,187 @@
+/* Edit Profile Page Canvas */
+.edit-profile-page {
+    min-height: 85vh;
+    padding: 3.5rem 1.5rem;
+    background-color: #f4f1ea;
+    color: #241815;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Centered Form Card with Dark Maroon Accent Bar */
+.edit-profile-card {
+    width: 100%;
+    max-width: 640px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border-top: 4px solid #380e11;
+    padding: 2.25rem 2.5rem;
+    box-shadow: 0 6px 22px rgba(36, 24, 21, 0.08);
+    box-sizing: border-box;
+}
+
+.edit-profile-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e8e2d7;
+}
+
+.edit-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #380e11;
+    background-color: #f3ece0;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.55rem;
+}
+
+.edit-profile-header h2 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #241815;
+}
+
+.edit-profile-header p {
+    margin: 0.35rem 0 0 0;
+    font-size: 0.92rem;
+    color: #6e5e56;
+}
+
+/* Two-Column Row for First & Last Name on Desktop */
+.form-row-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.15rem;
+}
+
+@media (max-width: 600px) {
+    .form-row-two {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-form .form-group {
+    margin-bottom: 1.35rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-form label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #241815;
+    margin-bottom: 0.45rem;
+}
+
+.profile-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #d6d2cc;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    color: #241815;
+    background-color: #faf7f2;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #c98218;
+    box-shadow: 0 0 0 3px rgba(201, 130, 24, 0.18);
+}
+
+/* Validation Errors */
+.form-errors {
+    background-color: #fdecea;
+    color: #8a1f11;
+    border-left: 4px solid #a8322d;
+    padding: 0.85rem 1rem;
+    border-radius: 7px;
+    margin-bottom: 1.35rem;
+    font-size: 0.9rem;
+}
+
+/* Action Bar (Emerald Save + Muted Brown Cancel) */
+.form-actions {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #e8e2d7;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn-save-profile {
+    flex: 1;
+    background-color: #218c4a;
+    color: #ffffff;
+    padding: 0.9rem 1.5rem;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-save-profile:hover {
+    background-color: #27a356;
+    transform: translateY(-1px);
+}
+
+.btn-cancel-profile {
+    background-color: #4a3c34;
+    color: #f5efe6;
+    padding: 0.9rem 1.35rem;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-cancel-profile:hover {
+    background-color: #5c4b41;
+    color: #ffffff;
+}
+
+/* Dark Mode Compatibility */
+body.dark-mode .edit-profile-page,
+body.dark .edit-profile-page {
+    background-color: #161210;
+    color: #f4f1ea;
+}
+
+body.dark-mode .edit-profile-card,
+body.dark .edit-profile-card {
+    background-color: #231710;
+    border-top-color: #e59a24;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .edit-profile-header h2,
+body.dark-mode .profile-form label,
+body.dark .edit-profile-header h2,
+body.dark .profile-form label {
+    color: #f5efe6;
+}
+
+body.dark-mode .profile-input,
+body.dark .profile-input {
+    background-color: #2e2018;
+    border-color: #3f2d22;
+    color: #f5efe6;
+}
