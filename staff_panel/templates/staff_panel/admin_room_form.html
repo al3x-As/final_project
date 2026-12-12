@@ -2,25 +2,63 @@
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'dashboard/css/edit_profile.css' %}">
+    <link rel="stylesheet" href="{% static 'staff_panel/css/admin_room_form.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="edit-profile-page">
-    <div class="edit-profile-card">
-        <div class="edit-profile-header">
-            <span class="edit-badge">Staff Management</span>
-            <h2>{{ action }}</h2>
-        </div>
+<section class="ev-room-form-page py-5 min-vh-100">
+    <div class="container pt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
 
-        <form method="POST" class="profile-form">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <div class="form-actions">
-                <button type="submit" class="btn-save-profile">Save Room</button>
-                <a href="{% url 'staff_panel:admin_panel' %}" class="btn-cancel-profile">Cancel</a>
+                <!-- Room Form Card -->
+                <div class="card ev-static-card rounded-4">
+                    <div class="card-header ev-card-header p-4 p-md-5 pb-4">
+                        <div class="badge rounded-pill ev-badge-gold mb-2">STAFF MANAGEMENT</div>
+                        <h2 class="ev-serif-title display-6 fw-bold mb-1">{{ action }}</h2>
+                        <p class="ev-muted-text mb-0">Fill in the escape room details, difficulty, pricing, and availability.</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            {% for field in form %}
+                                {% if field.field.widget.input_type == "checkbox" %}
+                                    <div class="form-check mb-3">
+                                        {{ field }}
+                                        <label for="{{ field.id_for_label }}" class="form-check-label fw-semibold">
+                                            {{ field.label }}
+                                        </label>
+                                        {% if field.errors %}
+                                            <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <div class="mb-3">
+                                        <label for="{{ field.id_for_label }}" class="form-label ev-field-label">{{ field.label }}</label>
+                                        {{ field }}
+                                        {% if field.errors %}
+                                            <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+
+                            <div class="d-flex flex-column flex-sm-row gap-3 mt-4 pt-2">
+                                <button type="submit" class="btn ev-btn-gold rounded-3 px-4 py-2">
+                                    <i class="bi bi-check2-circle me-1"></i> Save Room
+                                </button>
+                                <a href="{% url 'staff_panel:admin_panel' %}" class="btn ev-btn-outline rounded-3 px-4 py-2 text-center">
+                                    Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
             </div>
-        </form>
+        </div>
     </div>
 </section>
 {% endblock %}

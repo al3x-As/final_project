@@ -2,78 +2,109 @@
 {% load static %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'staff_panel/css/admin_panel.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="dashboard-page">
-    <div class="dashboard-container">
+<section class="ev-admin_panel-page py-5 min-vh-100">
+    <div class="container pt-4">
 
-        <div class="dashboard-hero">
+        <!-- Hero Banner -->
+        <div class="ev-static-card p-4 p-md-5 mb-4 rounded-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
-                <div class="hero-badges">
-                    <span class="pill-gold">STAFF CONTROL CENTER</span>
-                    <span class="pill-crimson">{{ total_rooms }} ROOMS • {{ total_users }} USERS</span>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <div class="badge rounded-pill ev-badge-gold">STAFF CONTROL CENTER</div>
+                    <div class="badge rounded-pill ev-badge-espresso">{{ total_rooms }} ROOMS • {{ total_users }} USERS</div>
                 </div>
-                <h2 class="dashboard-title">EscapeVerse Admin Panel</h2>
-                <p class="dashboard-subtitle">Manage escape rooms, moderate player reviews, and monitor registered accounts.</p>
+                <h2 class="ev-serif-title display-6 fw-bold mb-1">EscapeVerse Admin Panel</h2>
+                <p class="ev-muted-text mb-0">Manage escape rooms, moderate player reviews, and monitor registered accounts.</p>
             </div>
-            <a href="{% url 'staff_panel:admin_add_room' %}" class="btn-action-emerald">+ Add New Room</a>
+            <a href="{% url 'staff_panel:admin_add_room' %}" class="btn ev-btn-gold rounded-3 px-4 py-2 text-nowrap">
+                <i class="bi bi-plus-lg me-1"></i> Add New Room
+            </a>
         </div>
 
-        <div class="dashboard-grid">
-            <!-- Manage Escape Rooms -->
-            <div class="dashboard-card">
-                <div>
-                    <div class="card-header">
-                        <h3>Escape Rooms</h3>
-                        <span class="card-tag">{{ total_rooms }} Total</span>
+        <!-- Admin Grid -->
+        <div class="row g-4">
+
+            <!-- Left Column: Manage Escape Rooms -->
+            <div class="col-lg-6">
+                <div class="card ev-static-card rounded-4 h-100">
+                    <div class="card-header ev-card-header p-4 d-flex justify-content-between align-items-center">
+                        <h3 class="h5 mb-0 ev-serif-title fw-bold">
+                            <i class="bi bi-door-closed ev-gold-icon me-2"></i>Escape Rooms
+                        </h3>
+                        <div class="badge rounded-pill ev-badge-gold">{{ total_rooms }} Total</div>
                     </div>
-                    <ul class="activity-feed">
-                        {% for room in rooms %}
-                            <li>
-                                <span class="activity-link">{{ room.title }} (${{ room.price_per_player }}/player)</span>
-                                <span class="activity-sub">
-                                    {{ room.theme }} • {{ room.difficulty }} •
-                                    {% if room.is_available %}Active{% else %}Hidden{% endif %}
-                                </span>
-                                <div style="margin-top: 6px; display: flex; gap: 10px;">
-                                    <form action="{% url 'staff_panel:admin_delete_room' room.id %}" method="POST" style="display:inline;">
-                                        {% csrf_token %}
-                                        <button type="submit" style="background:none; border:none; color:#b91c1c; cursor:pointer; padding:0;">Delete</button>
-                                    </form>
-                                </div>
-                            </li>
-                        {% empty %}
-                            <li class="empty-state">No rooms created yet.</li>
-                        {% endfor %}
-                    </ul>
+
+                    <div class="card-body p-4">
+                        <ul class="list-group list-group-flush">
+                            {% for room in rooms %}
+                                <li class="list-group-item ev-list-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-start gap-2">
+                                        <div>
+                                            <div class="fw-bold">{{ room.title }} (${{ room.price_per_player }}/player)</div>
+                                            <div class="ev-muted-text small mt-1">
+                                                {{ room.theme }} • {{ room.difficulty }} •
+                                                {% if room.is_available %}Active{% else %}Hidden{% endif %}
+                                            </div>
+                                        </div>
+
+                                        <form action="{% url 'staff_panel:admin_delete_room' room.id %}" method="POST">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm ev-btn-danger rounded-3">
+                                                <i class="bi bi-trash3 me-1"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item ev-list-item text-center py-4 ev-muted-text">
+                                    No rooms created yet.
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                 </div>
             </div>
 
-            <!-- Moderate Reviews -->
-            <div class="dashboard-card">
-                <div>
-                    <div class="card-header">
-                        <h3>Recent Player Reviews</h3>
-                        <span class="card-tag">{{ total_reviews }} Total</span>
+            <!-- Right Column: Moderate Reviews -->
+            <div class="col-lg-6">
+                <div class="card ev-static-card rounded-4 h-100">
+                    <div class="card-header ev-card-header p-4 d-flex justify-content-between align-items-center">
+                        <h3 class="h5 mb-0 ev-serif-title fw-bold">
+                            <i class="bi bi-chat-left-quote ev-gold-icon me-2"></i>Recent Player Reviews
+                        </h3>
+                        <div class="badge rounded-pill ev-badge-gold">{{ total_reviews }} Total</div>
                     </div>
-                    <ul class="activity-feed">
-                        {% for review in reviews %}
-                            <li>
-                                <span class="activity-link">{{ review.user.username }} on {{ review.room.title }} ({{ review.rating }}/5 ★)</span>
-                                <span class="activity-sub">"{{ review.comment }}"</span>
-                                <form action="{% url 'staff_panel:admin_delete_review' review.id %}" method="POST" style="margin-top: 4px;">
-                                    {% csrf_token %}
-                                    <button type="submit" style="background:none; border:none; color:#b91c1c; cursor:pointer; padding:0;">Remove Review</button>
-                                </form>
-                            </li>
-                        {% empty %}
-                            <li class="empty-state">No reviews posted yet.</li>
-                        {% endfor %}
-                    </ul>
+
+                    <div class="card-body p-4">
+                        <ul class="list-group list-group-flush">
+                            {% for review in reviews %}
+                                <li class="list-group-item ev-list-item px-0 py-3">
+                                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                        <div class="fw-bold">
+                                            {{ review.user.username }} on {{ review.room.title }} ({{ review.rating }}/5 ★)
+                                        </div>
+                                        <form action="{% url 'staff_panel:admin_delete_review' review.id %}" method="POST" class="flex-shrink-0">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-sm ev-btn-danger rounded-3">
+                                                <i class="bi bi-x-circle me-1"></i> Remove Review
+                                            </button>
+                                        </form>
+                                    </div>
+                                    <p class="ev-muted-text small fst-italic mb-0">"{{ review.comment }}"</p>
+                                </li>
+                            {% empty %}
+                                <li class="list-group-item ev-list-item text-center py-4 ev-muted-text">
+                                    No reviews posted yet.
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                 </div>
             </div>
+
         </div>
 
     </div>
