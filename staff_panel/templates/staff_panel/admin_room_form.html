@@ -1,0 +1,26 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/edit_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="edit-profile-page">
+    <div class="edit-profile-card">
+        <div class="edit-profile-header">
+            <span class="edit-badge">Staff Management</span>
+            <h2>{{ action }}</h2>
+        </div>
+
+        <form method="POST" class="profile-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn-save-profile">Save Room</button>
+                <a href="{% url 'staff_panel:admin_panel' %}" class="btn-cancel-profile">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -8,46 +8,64 @@ from django.http import HttpResponseRedirect
 from rooms.models import EscapeRoom, Review
 
 
-class ProfileUpdateForm(forms.ModelForm):
-    class Meta:
-        model = User
-        fields = ["username", "first_name", "last_name", "email"]
-        widgets = {
-            "username": forms.TextInput(attrs={"class": "profile-input"}),
-            "first_name": forms.TextInput(attrs={"class": "profile-input"}),
-            "last_name": forms.TextInput(attrs={"class": "profile-input"}),
-            "email": forms.EmailInput(attrs={"class": "profile-input"}),
-        }
-
+class EditProfileForm(forms.Form):
+    first_name = forms.CharField(
+        label="First Name",
+        max_length=150,
+        required=False,
+        widget=forms.TextInput(attrs={"class": "profile-input"})
+    )
+    last_name = forms.CharField(
+        label="Last Name",
+        max_length=150,
+        required=False,
+        widget=forms.TextInput(attrs={"class": "profile-input"})
+    )
+    email = forms.EmailField(
+        label="Email Address",
+        required=False,
+        widget=forms.EmailInput(attrs={"class": "profile-input"})
+    )
 
 @login_required
 def dashboard(request):
     user_reviews = Review.objects.filter(user=request.user).order_by("-created_at")
     cart_items = request.session.get("cart", [])
-    recent_ids = request.session.get("recently_viewed", [])
-    recently_viewed_rooms = EscapeRoom.objects.filter(id__in=recent_ids)
+    
 
     return render(request, "dashboard/dashboard.html", {
         "user_reviews": user_reviews,
         "cart_items": cart_items,
-        "recently_viewed_rooms": recently_viewed_rooms,
     })
 
 
 @login_required
 def edit_profile(request):
+    user = request.user
+
     if request.method == "POST":
-        form = ProfileUpdateForm(request.POST, instance=request.user)
+        form = EditProfileForm(request.POST)
         if form.is_valid():
-            user = form.save()
-            update_session_auth_hash(request, user)
+            first_name = form.cleaned_data["first_name"]
+            last_name = form.cleaned_data["last_name"]
+            email = form.cleaned_data["email"]
+
+            user.first_name = first_name
+            user.last_name = last_name
+            user.email = email
+            user.save()
+
             return HttpResponseRedirect(reverse("dashboard:dashboard"))
         else:
             return render(request, "dashboard/edit_profile.html", {
                 "form": form
             })
     else:
-        form = ProfileUpdateForm(instance=request.user)
+        form = EditProfileForm(initial={
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "email": user.email,
+        })
         return render(request, "dashboard/edit_profile.html", {
             "form": form
         })

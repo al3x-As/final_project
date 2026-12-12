@@ -1,4 +1,4 @@
-
+//finds inm the html all the elements inside '' and store them in a variable
 const navbarToggle = document.querySelector(".navbar-toggle");
 const navbarMenu = document.querySelector(".navbar-menu");
 const navLinks = document.querySelectorAll(".navbar-menu li a");

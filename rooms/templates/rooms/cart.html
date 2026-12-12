@@ -6,53 +6,78 @@
 {% endblock %}
 
 {% block content %}
-<div class="cart-page-container">
-    <h2 class="cart-page-title">Your Escape Room Cart</h2>
+<section class="ev-cart-page py-5 min-vh-100">
+    <div class="container pt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
 
-    {% if cart %}
-        <table class="cart-items-table">
-            <thead>
-                <tr>
-                    <th>Escape Room</th>
-                    <th>Date</th>
-                    <th>Time Slot</th>
-                    <th>Players</th>
-                    <th>Total Price</th>
-                    <th>Delete</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for item in cart %}
-                <tr>
-                    <td>{{ item.title }}</td>
-                    <td>{{ item.date }}</td>
-                    <td>{{ item.time_slot }}</td>
-                    <td>{{ item.players }}</td>
-                    <td>${{ item.total_price }}</td>
-                    <td>
-                        <a href="{% url 'rooms:remove_from_cart' forloop.counter0 %}" class="btn-delete-item" title="Remove booking" aria-label="Remove booking">
-                            <i class="bi bi-trash3-fill"></i>
+                <!-- Page Header -->
+                <div class="ev-static-card p-4 p-md-5 mb-4 rounded-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <div class="badge rounded-pill ev-badge-gold mb-2">BOOKING SUMMARY</div>
+                        <h2 class="ev-serif-title display-6 fw-bold mb-1">Your Escape Room Cart</h2>
+                        <p class="ev-muted-text mb-0">Review your selected escape room sessions before proceeding.</p>
+                    </div>
+                    <a href="{% url 'rooms:rooms' %}" class="btn ev-btn-outline rounded-3 px-4 py-2 text-nowrap">
+                        <i class="bi bi-arrow-left me-1"></i> Browse More Rooms
+                    </a>
+                </div>
+
+                {% if cart %}
+                    <!-- Cart Table Card -->
+                    <div class="card ev-static-card rounded-4 overflow-hidden mb-4">
+                        <div class="table-responsive">
+                            <table class="table ev-table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4 py-3">Escape Room</th>
+                                        <th class="py-3">Date</th>
+                                        <th class="py-3">Time Slot</th>
+                                        <th class="py-3">Players</th>
+                                        <th class="py-3">Total Price</th>
+                                        <th class="pe-4 py-3 text-end">Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in cart %}
+                                        <tr>
+                                            <td class="ps-4 py-3 fw-bold">{{ item.title }}</td>
+                                            <td class="py-3">{{ item.date }}</td>
+                                            <td class="py-3">{{ item.time_slot }}</td>
+                                            <td class="py-3">{{ item.players }}</td>
+                                            <td class="py-3 fw-bold">${{ item.total_price }}</td>
+                                            <td class="pe-4 py-3 text-end">
+                                                <a href="{% url 'rooms:remove_from_cart' forloop.counter0 %}" class="btn btn-sm ev-btn-danger rounded-3" title="Remove booking" aria-label="Remove booking">
+                                                    <i class="bi bi-trash3-fill"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Summary Footer Bar -->
+                        <div class="card-footer ev-card-footer p-4 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                            <a href="{% url 'rooms:clear_cart' %}" class="btn ev-btn-danger-outline rounded-3 px-4 py-2">
+                                <i class="bi bi-x-circle me-1"></i> Clear Cart
+                            </a>
+                            <h4 class="ev-serif-title fw-bold mb-0">Grand Total: ${{ grand_total }}</h4>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Empty Cart State -->
+                    <div class="ev-empty-box text-center p-5 rounded-4">
+                        <i class="bi bi-cart-x fs-1 d-block mb-3 ev-gold-icon"></i>
+                        <p class="fw-semibold fs-5 mb-3">Your booking cart is empty.</p>
+                        <a href="{% url 'rooms:rooms' %}" class="btn ev-btn-gold rounded-3 px-4 py-2">
+                            Explore Escape Rooms
                         </a>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+                    </div>
+                {% endif %}
 
-        <div class="cart-summary-bar">
-            <a href="{% url 'rooms:clear_cart' %}" class="btn-clear-cart">Clear Cart</a>
-            <h4 class="cart-grand-total">Grand Total: ${{ grand_total }}</h4>
+            </div>
         </div>
-
-        <div class="cart-footer-actions">
-            <a href="{% url 'rooms:rooms' %}" class="btn-browse-rooms"><i class="bi bi-arrow-left"></i> Browse More Rooms</a>
-            
-        </div>
-    {% else %}
-        <div class="empty-cart-box">
-            <p>Your booking cart is empty.</p>
-            <a href="{% url 'rooms:rooms' %}" class="btn-browse-rooms">Explore Escape Rooms</a>
-        </div>
-    {% endif %}
-</div>
+    </div>
+</section>
 {% endblock %}

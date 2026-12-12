@@ -10,38 +10,58 @@
 {% endblock %}
 
 {% block content %}
-    <main >
-      <h1>Get in Touch</h1>
-      <p class="subtitle">Have a question or want to book a special event? Send us a message!</p>
+<main class="ev-contact-page py-5 min-vh-100">
+    <div class="container pt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
 
-      <div class="contact-container">
+                <!-- Header Card -->
+                <div class="ev-static-card p-4 p-md-5 mb-4 rounded-4">
+                    <div class="badge rounded-pill ev-badge-gold mb-2">CONTACT US</div>
+                    <h1 class="ev-serif-title display-6 fw-bold mb-2">Get in Touch</h1>
+                    <p class="ev-muted-text mb-0">Have a question or want to book a special event? Send us a message!</p>
+                </div>
 
-        <div class="contact-grid">
-          
-          <section class="form-card">          
-              <form class="form-group" method='post'>
-                {% csrf_token %}
+                <!-- Contact Form Card -->
+                <div class="card ev-static-card rounded-4">
+                    <div class="card-header ev-card-header p-4">
+                        <h3 class="h5 mb-0 ev-serif-title fw-bold">
+                            <i class="bi bi-envelope-paper ev-gold-icon me-2"></i>Send Us a Message
+                        </h3>
+                    </div>
 
-                {{ form }}
-                <button type="submit" class="submit-btn">Send Message</button>
-              </form>
+                    <div class="card-body p-4">
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert ev-alert-success d-flex align-items-center gap-2 rounded-3 mb-4" role="alert">
+                                    <i class="bi bi-check-circle-fill"></i>
+                                    <div>{{ message }}</div>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
 
-              {% if messages %}
-                  {% for message in messages %}
-                      <div class="alert alert-success">
-                          <i class="bi bi-check-circle-fill"></i>
-                          <span>{{ message }}</span>
-                      </div>
-                  {% endfor %}
-              {% endif %}
+                        <form method="post">
+                            {% csrf_token %}
 
-          </section>
+                            {% for field in form %}
+                                <div class="mb-3">
+                                    <label for="{{ field.id_for_label }}" class="form-label ev-field-label">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
 
-          
+                            <button type="submit" class="btn ev-btn-gold rounded-3 px-4 py-2 w-100 mt-2">
+                                <i class="bi bi-send-fill me-1"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
 
-            
-          </section>
+            </div>
         </div>
-      </div>
-    </main>
+    </div>
+</main>
 {% endblock %}

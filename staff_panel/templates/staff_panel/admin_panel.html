@@ -1,0 +1,81 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'dashboard/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-page">
+    <div class="dashboard-container">
+
+        <div class="dashboard-hero">
+            <div>
+                <div class="hero-badges">
+                    <span class="pill-gold">STAFF CONTROL CENTER</span>
+                    <span class="pill-crimson">{{ total_rooms }} ROOMS • {{ total_users }} USERS</span>
+                </div>
+                <h2 class="dashboard-title">EscapeVerse Admin Panel</h2>
+                <p class="dashboard-subtitle">Manage escape rooms, moderate player reviews, and monitor registered accounts.</p>
+            </div>
+            <a href="{% url 'staff_panel:admin_add_room' %}" class="btn-action-emerald">+ Add New Room</a>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Manage Escape Rooms -->
+            <div class="dashboard-card">
+                <div>
+                    <div class="card-header">
+                        <h3>Escape Rooms</h3>
+                        <span class="card-tag">{{ total_rooms }} Total</span>
+                    </div>
+                    <ul class="activity-feed">
+                        {% for room in rooms %}
+                            <li>
+                                <span class="activity-link">{{ room.title }} (${{ room.price_per_player }}/player)</span>
+                                <span class="activity-sub">
+                                    {{ room.theme }} • {{ room.difficulty }} •
+                                    {% if room.is_available %}Active{% else %}Hidden{% endif %}
+                                </span>
+                                <div style="margin-top: 6px; display: flex; gap: 10px;">
+                                    <form action="{% url 'staff_panel:admin_delete_room' room.id %}" method="POST" style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" style="background:none; border:none; color:#b91c1c; cursor:pointer; padding:0;">Delete</button>
+                                    </form>
+                                </div>
+                            </li>
+                        {% empty %}
+                            <li class="empty-state">No rooms created yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Moderate Reviews -->
+            <div class="dashboard-card">
+                <div>
+                    <div class="card-header">
+                        <h3>Recent Player Reviews</h3>
+                        <span class="card-tag">{{ total_reviews }} Total</span>
+                    </div>
+                    <ul class="activity-feed">
+                        {% for review in reviews %}
+                            <li>
+                                <span class="activity-link">{{ review.user.username }} on {{ review.room.title }} ({{ review.rating }}/5 ★)</span>
+                                <span class="activity-sub">"{{ review.comment }}"</span>
+                                <form action="{% url 'staff_panel:admin_delete_review' review.id %}" method="POST" style="margin-top: 4px;">
+                                    {% csrf_token %}
+                                    <button type="submit" style="background:none; border:none; color:#b91c1c; cursor:pointer; padding:0;">Remove Review</button>
+                                </form>
+                            </li>
+                        {% empty %}
+                            <li class="empty-state">No reviews posted yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 function scrollCarousel(distance) {
   
-  // Finds and selects the HTML element with the class name "card-container"
+  // Finds and store the element inside ''
   const card = document.querySelector('.card-container');
   
   // Checks if the element was actually found on the page to prevent errors

@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'rooms',
     'register',
     'dashboard',
+    "staff_panel",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

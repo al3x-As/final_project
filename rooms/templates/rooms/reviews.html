@@ -6,60 +6,72 @@
 {% endblock %}
 
 {% block content %}
-<section class="reviews-page">
-    <div class="reviews-container">
-        <h2 class="reviews-title">Player Reviews</h2>
+<section class="ev-reviews-page py-5 min-vh-100">
+    <div class="container pt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
 
-        {% if user.is_authenticated %}
-            <div class="review-form-card">
-                <h3>Leave a Review</h3>
-                <form action="{% url 'rooms:add_review' %}" method="post" class="review-form">
-                    {% csrf_token %}
+                <!-- Page Header -->
+                <div class="ev-static-card p-4 p-md-5 mb-4 rounded-4">
+                    <div class="badge rounded-pill ev-badge-gold mb-2">COMMUNITY FEEDBACK</div>
+                    <h1 class="ev-serif-title display-6 fw-bold mb-1">Player Reviews</h1>
+                    <p class="ev-muted-text mb-0">Read experiences from fellow players or share your own review.</p>
+                </div>
 
-                    <div class="form-group">
-                        <label for="{{ form.room.id_for_label }}">Select Room</label>
-                        {{ form.room }}
-                    </div>
-
-                    <div class="form-group">
-                        <label for="{{ form.rating.id_for_label }}">Rating</label>
-                        {{ form.rating }}
-                    </div>
-
-                    <div class="form-group">
-                        <label for="{{ form.comment.id_for_label }}">Your Review</label>
-                        {{ form.comment }}
-                    </div>
-
-                    <button type="submit" class="submit-review-btn">Submit Review</button>
-                </form>
-            </div>
-        {% else %}
-            <p class="login-prompt">
-                <a href="{% url 'login' %}">Log in</a> to share your escape room review.
-            </p>
-        {% endif %}
-
-        <div class="reviews-list">
-            {% for review in reviews %}
-                <article class="review-card">
-                    <header class="review-header">
-                        <div class="review-author">
-                            <strong>{{ review.user.username }}</strong>
-                            <span>on <em>{{ review.room }}</em></span>
+                <!-- 1. Review Form on Top -->
+                {% if user.is_authenticated %}
+                    <div class="card ev-static-card rounded-4 mb-5">
+                        <div class="card-header ev-card-header p-4">
+                            <h3 class="h5 mb-0 ev-serif-title fw-bold">
+                                <i class="bi bi-pencil-square ev-gold-icon me-2"></i>Leave a Review
+                            </h3>
                         </div>
-                        <span class="review-rating">{{ review.rating }} / 5 ★</span>
-                    </header>
+                        <div class="card-body p-4">
+                            <form action="{% url 'rooms:add_review' %}" method="post">
+                                {% csrf_token %}
 
-                    <p class="review-comment">{{ review.comment }}</p>
+                                {% for field in form %}
+                                    <div class="mb-3">
+                                        <label for="{{ field.id_for_label }}" class="form-label ev-field-label">{{ field.label }}</label>
+                                        {{ field }}
+                                        {% if field.errors %}
+                                            <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                        {% endif %}
+                                    </div>
+                                {% endfor %}
 
-                    <footer class="review-footer">
-                        <time>{{ review.created_at|date:"M d, Y" }}</time>
-                    </footer>
-                </article>
-            {% empty %}
-                <p class="no-reviews">No reviews yet. Be the first to leave one!</p>
-            {% endfor %}
+                                <button type="submit" class="btn ev-btn-gold rounded-3 px-4 py-2 w-100 mt-2">
+                                    Submit Review
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- 2. Submitted Reviews Below the Form -->
+                <div class="d-flex flex-column gap-3">
+                    {% for review in reviews %}
+                        <div class="card ev-static-card rounded-4">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                        <strong class="ev-author-name">{{ review.user.username }}</strong>
+                                        <div class="ev-muted-text small">on {{ review.room.title }}</div>
+                                    </div>
+                                    <div class="badge rounded-pill ev-badge-gold">{{ review.rating }}/5 ★</div>
+                                </div>
+                                <p class="ev-review-comment mb-0">{{ review.comment }}</p>
+                            </div>
+                        </div>
+                    {% empty %}
+                        <div class="ev-empty-box text-center p-5 rounded-4">
+                            <i class="bi bi-chat-square-quote fs-2 d-block mb-2 ev-gold-icon"></i>
+                            No reviews yet. Be the first to share your experience!
+                        </div>
+                    {% endfor %}
+                </div>
+
+            </div>
         </div>
     </div>
 </section>

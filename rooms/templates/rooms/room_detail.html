@@ -6,47 +6,82 @@
 {% endblock %}
 
 {% block content %}
-<div class="room-detail-page">
-    <div class="room-detail-layout">
-        <!-- Left Column: Escape Room Story & Specs -->
-        <div class="room-info-card">
-            <div class="room-badges">
-                <span class="room-badge room-badge-theme">{{ room.theme }}</span>
-                <span class="room-badge room-badge-difficulty">Difficulty: {{ room.difficulty }}</span>
+<section class="ev-detail-page py-5 min-vh-100">
+    <div class="container pt-4">
+        <div class="row g-4 align-items-start">
+
+            <!-- Left Column: Escape Room Story & Specs -->
+            <div class="col-lg-8">
+                <div class="card ev-static-card rounded-4 overflow-hidden">
+                    {% if room.image_url %}
+                        <img src="{{ room.image_url }}" class="card-img-top ev-detail-img" alt="{{ room.title }}">
+                    {% endif %}
+
+                    <div class="card-body p-4 p-md-5">
+                        <!-- Badges -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <div class="badge rounded-pill ev-badge-gold">{{ room.theme }}</div>
+                            <div class="badge rounded-pill ev-badge-espresso">Difficulty: {{ room.difficulty }}</div>
+                        </div>
+
+                        <h2 class="ev-serif-title display-6 fw-bold mb-4">{{ room.title }}</h2>
+
+                        <h3 class="h5 ev-serif-title fw-bold mb-2">Mission Briefing</h3>
+                        <p class="ev-story-text mb-4">{{ room.story }}</p>
+
+                        <ul class="list-group list-group-flush mb-4">
+                            <li class="list-group-item ev-list-item d-flex justify-content-between align-items-center px-0 py-3">
+                                <div class="ev-field-label"><i class="bi bi-clock ev-gold-icon me-2"></i>Duration</div>
+                                <div class="fw-semibold">{{ room.duration_minutes }} Minutes</div>
+                            </li>
+                            <li class="list-group-item ev-list-item d-flex justify-content-between align-items-center px-0 py-3">
+                                <div class="ev-field-label"><i class="bi bi-people ev-gold-icon me-2"></i>Team Size</div>
+                                <div class="fw-semibold">{{ room.min_players }} to {{ room.max_players }} Players</div>
+                            </li>
+                            <li class="list-group-item ev-list-item d-flex justify-content-between align-items-center px-0 py-3">
+                                <div class="ev-field-label"><i class="bi bi-tag ev-gold-icon me-2"></i>Price</div>
+                                <div class="fw-bold">${{ room.price_per_player }} per player</div>
+                            </li>
+                        </ul>
+
+                        <a href="{% url 'rooms:rooms' %}" class="btn ev-btn-outline rounded-3 px-4 py-2">
+                            <i class="bi bi-arrow-left me-1"></i> Back to All Rooms
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <h2 class="room-title">{{ room.title }}</h2>
+            <!-- Right Column: Reserve Your Session -->
+            <div class="col-lg-4">
+                <div class="card ev-static-card rounded-4">
+                    <div class="card-header ev-card-header p-4">
+                        <div class="badge rounded-pill ev-badge-gold mb-2">INSTANT BOOKING</div>
+                        <h4 class="h5 mb-0 ev-serif-title fw-bold">Reserve Your Session</h4>
+                    </div>
 
-            {% if room.image_url %}
-                <img src="{{ room.image_url }}" class="room-cover-image" alt="{{ room.title }}">
-            {% endif %}
+                    <div class="card-body p-4">
+                        <form action="{% url 'rooms:add_to_cart' room.id %}" method="POST">
+                            {% csrf_token %}
 
-            <h3 class="room-description-heading">Mission Briefing</h3>
-            <p class="room-storyline">{{ room.story }}</p>
+                            {% for field in form %}
+                                <div class="mb-3">
+                                    <label for="{{ field.id_for_label }}" class="form-label ev-field-label">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.errors %}
+                                        <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                                    {% endif %}
+                                </div>
+                            {% endfor %}
 
-            <ul class="room-specs-list">
-                <li class="room-spec-item"><strong>Duration:</strong> {{ room.duration_minutes }} Minutes</li>
-                <li class="room-spec-item"><strong>Team Size:</strong> {{ room.min_players }} to {{ room.max_players }} Players</li>
-                <li class="room-spec-item"><strong>Price:</strong> ${{ room.price_per_player }} per player</li>
-            </ul>
-
-            <a href="{% url 'rooms:rooms' %}" class="btn-back-rooms"><i class="bi bi-arrow-left"></i> Back to All Rooms</a>
-        </div>
-
-        
-        <div class="room-booking-column">
-            <div class="room-booking-card">
-                <h4 class="booking-card-title">Reserve Your Session</h4>
-
-
-                <form action="{% url 'rooms:add_to_cart' room.id %}" method="POST" class="booking-form">
-                    {% csrf_token %}
-                    {{ form.as_p }}
-
-                    <button type="submit" class="btn-add-to-cart" >Add to Cart</button>
-                </form>
+                            <button type="submit" class="btn ev-btn-gold rounded-3 py-2 w-100 mt-2">
+                                <i class="bi bi-cart-plus me-1"></i> Add to Cart
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
+
         </div>
     </div>
-</div>
+</section>
 {% endblock %}

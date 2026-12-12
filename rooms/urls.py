@@ -6,9 +6,6 @@ app_name = 'rooms'
 urlpatterns = [
     path('', views.rooms, name='rooms'),
     path("rooms/<int:room_id>/", views.room_detail, name="room_detail"),
-
-
-
     path("rooms/<int:room_id>/add/", views.add_to_cart, name="add_to_cart"),
     path("cart/", views.view_cart, name="view_cart"),
     path("cart/remove/<int:item_index>/", views.remove_from_cart, name="remove_from_cart"),

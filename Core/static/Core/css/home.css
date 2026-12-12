@@ -211,13 +211,13 @@ body {
    DARK MODE (body.dark)
 ========================================= */
 body.dark {
-    background-color: #16141c;
+    background-color: #160a08;
     color: #f3efe6;
 }
 
 body.dark .highlights-bar,
 body.dark .how-it-works-section {
-    background-color: #16141c;
+    background-color: #160a08;
     color: #f3efe6;
 }
 

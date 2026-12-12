@@ -6,8 +6,7 @@
 {% endblock %}
 
 {% block js %}
-    <script src='{% static "/Core/js/about.js" %}' defer></script>
-
+    <script src='{% static "Core/js/about.js" %}' defer></script>
 {% endblock %}
 
 {% block tittle %}
@@ -37,74 +36,84 @@
 
         <h3>Easy Booking <i class="bi bi-calendar-check"></i></h3>
         <p>Explore available adventures and find an escape room that suits your group.</p>
-      </section>
+    </section>
 
-      <hr>
+    <hr>
 
-      <section class="team-members">
-        <div class="carousel-header">
-          <h2>Team Members</h2>
-          <div class="carousel-nav-buttons">
-            <button class="nav-arrow" onclick="scrollCarousel(-360)" aria-label="Previous Team Member">
-              <i class="bi bi-chevron-left"></i>
-            </button>
-            <button class="nav-arrow"  onclick="scrollCarousel(360)" aria-label="Next Team Member">
-              <i class="bi bi-chevron-right"></i>
-            </button>
-          </div>
+    <section class="team-members">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+            <div>
+                <div class="badge rounded-pill ev-badge-gold mb-2">BEHIND THE SCENES</div>
+                <h2 class="ev-serif-title h2 fw-bold mb-0">Team Members</h2>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn ev-btn-outline rounded-circle ev-arrow-btn" onclick="scrollCarousel(-360)" aria-label="Previous Team Member">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button" class="btn ev-btn-outline rounded-circle ev-arrow-btn" onclick="scrollCarousel(360)" aria-label="Next Team Member">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
         </div>
 
-        <div class="card-container" >
-          <div class="card">
-            <img src="{% static 'Core/images/pete.jpeg' %}" alt="Petros Arvanitis">
-            <div class="card-content">
-              <h3>Petros Arvanitis</h3>
-              <h4>Owner</h4>
-              <p>The mastermind behind the experience. Driven by a passion for puzzles and innovation, 
-                he designs and oversees every detail to ensure every room delivers an unforgettable adventure.</p>
-            </div>
-          </div>
+        <!-- Keeps .card-container class so about.js scrollCarousel() continues working -->
+        <div class="card-container d-flex gap-4 overflow-x-auto">
 
-          <div class="card">
-            <img src="{% static 'Core/images/alex.jpeg' %}" alt="Alex Seretis">
-            <div class="card-content">
-              <h3>Alex Seretis</h3>
-              <h4>Game Master</h4>
-              <p>Your team's guardian angel. Monitoring your progress from behind the scenes, he drops the 
-                right hints at the most critical moments, keeping the suspense high and the game running seamlessly.</p>
+            <div class="card ev-static-card ev-team-card rounded-4 flex-shrink-0 overflow-hidden">
+                <img src="{% static 'Core/images/pete.jpeg' %}" class="card-img-top ev-team-img" alt="Petros Arvanitis">
+                <div class="card-body p-4">
+                    <div class="badge rounded-pill ev-badge-gold mb-2">Owner</div>
+                    <h3 class="h5 ev-serif-title fw-bold mb-2">Petros Arvanitis</h3>
+                    <p class="ev-muted-text small mb-0">
+                        The mastermind behind the experience. Driven by a passion for puzzles and innovation, he designs and oversees every detail to ensure every room delivers an unforgettable adventure.
+                    </p>
+                </div>
             </div>
-          </div>
 
-          <div class="card">
-            <img src="{% static 'Core/images/eleni.jpeg' %}" alt="Eleni Stavrou">
-            <div class="card-content">
-              <h3>Eleni Stavrou</h3>
-              <h4>Game Master</h4>
-              <p>The voice guiding you through the dark. Sharp-witted and attentive to every detail, she ensures 
-                you are fully immersed in the story from the very first second to the last.</p>
+            <div class="card ev-static-card ev-team-card rounded-4 flex-shrink-0 overflow-hidden">
+                <img src="{% static 'Core/images/alex.jpeg' %}" class="card-img-top ev-team-img" alt="Alex Seretis">
+                <div class="card-body p-4">
+                    <div class="badge rounded-pill ev-badge-espresso mb-2">Game Master</div>
+                    <h3 class="h5 ev-serif-title fw-bold mb-2">Alex Seretis</h3>
+                    <p class="ev-muted-text small mb-0">
+                        Your team's guardian angel. Monitoring your progress from behind the scenes, he drops the right hints at the most critical moments, keeping the suspense high and the game running seamlessly.
+                    </p>
+                </div>
             </div>
-          </div>
 
-          <div class="card">
-            <img src="{% static 'Core/images/xristoforos.jpeg' %}" alt="Xristoforos Seretis">
-            <div class="card-content">
-              <h3>Xristoforos Seretis</h3>
-              <h4>Lead Actor</h4>
-              <p>The star of the show. Bringing the central character to life with a captivating performance, he pulls you straight into the heart of the storyline.</p>
+            <div class="card ev-static-card ev-team-card rounded-4 flex-shrink-0 overflow-hidden">
+                <img src="{% static 'Core/images/eleni.jpeg' %}" class="card-img-top ev-team-img" alt="Eleni Stavrou">
+                <div class="card-body p-4">
+                    <div class="badge rounded-pill ev-badge-espresso mb-2">Game Master</div>
+                    <h3 class="h5 ev-serif-title fw-bold mb-2">Eleni Stavrou</h3>
+                    <p class="ev-muted-text small mb-0">
+                        The voice guiding you through the dark. Sharp-witted and attentive to every detail, she ensures you are fully immersed in the story from the very first second to the last.
+                    </p>
+                </div>
             </div>
-          </div>
 
-          <div class="card">
-            <img src="{% static 'Core/images/mechanic.jpeg' %}" alt="Dimitris Petrakis">
-            <div class="card-content">
-              <h3>Dimitris Petrakis</h3>
-              <h4>Puzzle Builder & Technician</h4>
-              <p>Keeps the rooms' mechanisms and electronics in shape every morning.</p>
+            <div class="card ev-static-card ev-team-card rounded-4 flex-shrink-0 overflow-hidden">
+                <img src="{% static 'Core/images/xristoforos.jpeg' %}" class="card-img-top ev-team-img" alt="Xristoforos Seretis">
+                <div class="card-body p-4">
+                    <div class="badge rounded-pill ev-badge-gold mb-2">Lead Actor</div>
+                    <h3 class="h5 ev-serif-title fw-bold mb-2">Xristoforos Seretis</h3>
+                    <p class="ev-muted-text small mb-0">
+                        The star of the show. Bringing the central character to life with a captivating performance, he pulls you straight into the heart of the storyline.
+                    </p>
+                </div>
             </div>
-          </div>
+
+            <div class="card ev-static-card ev-team-card rounded-4 flex-shrink-0 overflow-hidden">
+                <img src="{% static 'Core/images/mechanic.jpeg' %}" class="card-img-top ev-team-img" alt="Dimitris Petrakis">
+                <div class="card-body p-4">
+                    <div class="badge rounded-pill ev-badge-subtle mb-2">Puzzle Builder & Technician</div>
+                    <h3 class="h5 ev-serif-title fw-bold mb-2">Dimitris Petrakis</h3>
+                    <p class="ev-muted-text small mb-0">
+                        Keeps the rooms' mechanisms and electronics in shape every morning.
+                    </p>
+                </div>
+            </div>
+
         </div>
     </section>
-    
-    
-
 {% endblock %}

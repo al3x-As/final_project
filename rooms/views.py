@@ -6,6 +6,10 @@ from .models import Review
 from .filters import RoomFilter
 from django.http import HttpResponseRedirect 
 
+
+reviews_list = []
+
+
 class EscapeRoomBookingForm(forms.Form):
     TIME_SLOTS = [
         ("16:00", "16:00"),
@@ -63,12 +67,6 @@ def rooms(request):
 
 def room_detail(request, room_id):
     room = EscapeRoom.objects.get(id=room_id)
-
-    recently_viewed = request.session.get("recently_viewed", [])
-    if room_id in recently_viewed:
-        recently_viewed.remove(room_id)
-    recently_viewed.insert(0, room_id)
-    request.session["recently_viewed"] = recently_viewed[:4]
     
     form = EscapeRoomBookingForm(initial={"players": room.min_players})
     return render(request, "rooms/room_detail.html", {
@@ -135,26 +133,33 @@ def clear_cart(request):
 
 
 def reviews(request):
-    form = ReviewForm()
-    all_reviews = Review.objects.all().order_by("-created_at")
     return render(request, "rooms/reviews.html", {
-        "form": form,
-        "reviews": all_reviews
+        "form": ReviewForm(),
+        "reviews": reviews_list,
     })
 
+
 def add_review(request):
-    if request.method == "POST" and request.user.is_authenticated:
+    if request.method == "POST":
         form = ReviewForm(request.POST)
         if form.is_valid():
-            new_review = form.save(commit=False)
-            new_review.user = request.user
-            new_review.save()
+            room = form.cleaned_data["room"]
+            rating = form.cleaned_data["rating"]
+            comment = form.cleaned_data["comment"]
+            reviews_list.append({
+                "user": request.user,
+                "room": room,
+                "rating": rating,
+                "comment": comment,
+            })
             return HttpResponseRedirect(reverse("rooms:reviews"))
         else:
-            all_reviews = Review.objects.all().order_by("-created_at")
             return render(request, "rooms/reviews.html", {
                 "form": form,
-                "reviews": all_reviews
+                "reviews": reviews_list,
             })
     else:
-        return HttpResponseRedirect(reverse("rooms:reviews"))
+        return render(request, "rooms/reviews.html", {
+            "form": ReviewForm(),
+            "reviews": reviews_list,
+        })
