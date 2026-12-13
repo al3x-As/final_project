@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 
 # Create your models here.
-class EscapeRoom(models.Model):
+class EscapeRoom(models.Model): #create a model for all the information of a room
     DIFFICULTY_CHOICES = [
         ("Easy", "Easy"),
         ("Medium", "Medium"),
@@ -33,7 +33,7 @@ class EscapeRoom(models.Model):
         return f"{self.title}: {self.theme} ({self.difficulty}"
 
 
-class Review(models.Model):
+class Review(models.Model): #create a model for all the information of a review
     RATING_CHOICES = [
         (5, '5 - Amazing'),
         (4, '4 - Great'),

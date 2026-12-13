@@ -1,5 +1,6 @@
 from django.shortcuts import render 
 from . forms import RegisterForm
+from django.urls import reverse
 from django.contrib.auth import login, authenticate
 from django.http import HttpResponseRedirect 
 
@@ -10,7 +11,7 @@ def register(request):
         form = RegisterForm(request.POST)  
         if form.is_valid():
             form.save()
-            return HttpResponseRedirect('/login')
+            return HttpResponseRedirect(reverse("login"))
 
     else:
         form = RegisterForm()

@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django import forms
 from django.urls import reverse
 from .models import EscapeRoom
@@ -65,16 +65,16 @@ def rooms(request):
 
 
 def room_detail(request, room_id):
-    room = EscapeRoom.objects.get(id=room_id)
+    room = get_object_or_404(EscapeRoom, id=room_id, is_available=True) #gets the detail info of a specific available room or 404 message if not exist
     
-    form = EscapeRoomBookingForm(initial={"players": room.min_players})
+    form = EscapeRoomBookingForm(initial={"players": room.min_players}) #display the booking form and set default value for the players
     return render(request, "rooms/room_detail.html", {
                 "room": room,
                 "form": form
             })
 
 def add_to_cart(request, room_id):
-    room = EscapeRoom.objects.get(id=room_id)
+    room = get_object_or_404(EscapeRoom, id=room_id, is_available=True) #gets the detail info of a specific available room or 404 message if not exist
 
     if request.method == 'POST':
         form = EscapeRoomBookingForm(request.POST)
@@ -82,6 +82,7 @@ def add_to_cart(request, room_id):
             if "cart" not in request.session:
                 request.session["cart"] = []
 
+            #store the data that the user enter and save them into a session
             date = form.cleaned_data["date"]
             time_slot = form.cleaned_data["time_slot"]
             players = form.cleaned_data["players"]
@@ -142,6 +143,8 @@ def add_review(request):
     if request.method == "POST":
         form = ReviewForm(request.POST)
         if form.is_valid():
+
+            #store all the info that the user enter in the review form and display them into the review list
             room = form.cleaned_data["room"]
             rating = form.cleaned_data["rating"]
             comment = form.cleaned_data["comment"]

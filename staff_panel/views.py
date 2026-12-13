@@ -1,11 +1,11 @@
 from django import forms
 from django.http import HttpResponseRedirect
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.urls import reverse
 from django.contrib.admin.views.decorators import staff_member_required
 from rooms.models import EscapeRoom, Review
 
-
+#create a form class for all the info of rooms
 class EscapeRoomForm(forms.Form):
     THEME_CHOICES = [
         ("Horror", "Horror"),
@@ -35,8 +35,8 @@ class EscapeRoomForm(forms.Form):
 
 @staff_member_required
 def admin_panel(request):
-    rooms = EscapeRoom.objects.all()
-    reviews = Review.objects.all().order_by("-created_at")
+    rooms = EscapeRoom.objects.all() #display all the rooms
+    reviews = Review.objects.all().order_by("-created_at") #display all the reviews and sort them by the newest
 
     return render(request, "staff_panel/admin_panel.html", {
         "rooms": rooms,
@@ -52,6 +52,7 @@ def admin_add_room(request):
         form = EscapeRoomForm(request.POST)
        
         if form.is_valid():
+            #store all the info for a new room
             new_room = EscapeRoom(
                 title=form.cleaned_data["title"],
                 theme=form.cleaned_data["theme"],

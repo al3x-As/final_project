@@ -21,13 +21,13 @@ def contact(request):
     if request.method == 'POST':
         form = ContactForm(request.POST) 
 
-        if form.is_valid():
+        if form.is_valid(): #check if the form is valid and store all the inputs of the user
             fname = form.cleaned_data['fname']
             lname = form.cleaned_data['lname']
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
 
-            messages.success(request,'Your message has been sent successfully!')
+            messages.success(request,'Your message has been sent successfully!') #display a message when the user submit the form
 
             return redirect("Core:contact")
     else:
