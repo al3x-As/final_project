@@ -1,5 +1,6 @@
 from django.shortcuts import render 
 from . forms import RegisterForm
+from django.contrib.auth import login, authenticate
 from django.http import HttpResponseRedirect 
 
 # Create your views here.  

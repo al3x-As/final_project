@@ -12,5 +12,6 @@ urlpatterns = [
     path("cart/clear/", views.clear_cart, name="clear_cart"),
     path("reviews/", views.reviews, name="reviews"),
     path("reviews/add/", views.add_review, name="add_review"),
+    path("checkout/", views.checkout, name="checkout"),
     
 ]

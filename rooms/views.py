@@ -5,7 +5,7 @@ from .models import EscapeRoom
 from .models import Review
 from .filters import RoomFilter
 from django.http import HttpResponseRedirect 
-
+from django.utils import timezone
 
 reviews_list = []
 
@@ -21,7 +21,7 @@ class EscapeRoomBookingForm(forms.Form):
 
     date = forms.DateField(
         label="Select Date",
-        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"})
+        widget=forms.DateInput(attrs={"type": "date", "class": "form-control","min": timezone.localdate().isoformat()}) #also clarify the current date as the minimum
     )
     time_slot = forms.ChoiceField(
         label="Select Time Slot",
@@ -36,8 +36,7 @@ class EscapeRoomBookingForm(forms.Form):
         widget=forms.NumberInput(attrs={"class": "form-control"})
     )
     
-class AddCartForm(forms.Form):
-    room = forms.CharField(label="Add cart")
+
 
 
 class ReviewForm(forms.ModelForm):
@@ -58,9 +57,9 @@ class ReviewForm(forms.ModelForm):
 
 
 def rooms(request):
-    available_rooms = EscapeRoom.objects.filter(is_available=True)
+    available_rooms = EscapeRoom.objects.filter(is_available=True) #filter the room by availability
 
-    rooms_filter = RoomFilter(request.GET, queryset=available_rooms)
+    rooms_filter = RoomFilter(request.GET, queryset=available_rooms)#takes the class, identify which rooms can be filtered
   
     return render(request, "rooms/rooms.html", {'filter': rooms_filter})
 
@@ -163,3 +162,6 @@ def add_review(request):
             "form": ReviewForm(),
             "reviews": reviews_list,
         })
+
+def checkout(request):    
+    return render(request, "rooms/checkout.html")

@@ -9,7 +9,7 @@
 <section class="ev-admin_panel-page py-5 min-vh-100">
     <div class="container pt-4">
 
-        <!-- Hero Banner -->
+        
         <div class="ev-static-card p-4 p-md-5 mb-4 rounded-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <div class="d-flex flex-wrap gap-2 mb-2">
@@ -24,10 +24,10 @@
             </a>
         </div>
 
-        <!-- Admin Grid -->
+        
         <div class="row g-4">
 
-            <!-- Left Column: Manage Escape Rooms -->
+            
             <div class="col-lg-6">
                 <div class="card ev-static-card rounded-4 h-100">
                     <div class="card-header ev-card-header p-4 d-flex justify-content-between align-items-center">
@@ -45,8 +45,8 @@
                                         <div>
                                             <div class="fw-bold">{{ room.title }} (${{ room.price_per_player }}/player)</div>
                                             <div class="ev-muted-text small mt-1">
-                                                {{ room.theme }} • {{ room.difficulty }} •
-                                                {% if room.is_available %}Active{% else %}Hidden{% endif %}
+                                                {{ room.theme }} • {{ room.difficulty }} 
+                                                
                                             </div>
                                         </div>
 
@@ -68,7 +68,7 @@
                 </div>
             </div>
 
-            <!-- Right Column: Moderate Reviews -->
+            
             <div class="col-lg-6">
                 <div class="card ev-static-card rounded-4 h-100">
                     <div class="card-header ev-card-header p-4 d-flex justify-content-between align-items-center">
@@ -84,7 +84,7 @@
                                 <li class="list-group-item ev-list-item px-0 py-3">
                                     <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
                                         <div class="fw-bold">
-                                            {{ review.user.username }} on {{ review.room.title }} ({{ review.rating }}/5 ★)
+                                            {{ review.user.username }} on {{ review.room.title }} ({{ review.rating }}/5 <i class="bi bi-star-fill"></i>)
                                         </div>
                                         <form action="{% url 'staff_panel:admin_delete_review' review.id %}" method="POST" class="flex-shrink-0">
                                             {% csrf_token %}

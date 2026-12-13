@@ -1,0 +1,142 @@
+{% extends "Core/layout.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'rooms/css/checkout.css' %}">
+{% endblock %}
+
+{% block tittle %}
+    CHECKOUT
+{% endblock %}
+
+{% block content %}
+<section class="ev-checkout-page py-5 min-vh-100">
+    <div class="container pt-4">
+
+        <!-- Header Card -->
+        <div class="ev-static-card p-4 p-md-5 mb-4 rounded-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="badge rounded-pill ev-badge-gold mb-2">FINAL STEP</div>
+                <h1 class="ev-serif-title display-6 fw-bold mb-1">Complete Your Booking</h1>
+                <p class="ev-muted-text mb-0">Select your preferred payment method to lock in your escape room session.</p>
+            </div>
+            <a href="{% url 'rooms:view_cart' %}" class="btn ev-btn-outline rounded-3 px-4 py-2 text-nowrap">
+                <i class="bi bi-arrow-left me-1"></i> Back to Cart
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Left Column: Payment Method Selection -->
+            <div class="col-lg-7">
+                <div class="card ev-static-card rounded-4 h-100">
+                    <div class="card-header ev-card-header p-4">
+                        <h2 class="h5 mb-0 ev-serif-title fw-bold">
+                            <i class="bi bi-wallet2 ev-gold-icon me-2"></i>Choose Payment Method
+                        </h2>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <form method="POST">
+                            {% csrf_token %}
+
+                            <!-- Option 1: Card -->
+                            <label class="ev-payment-option rounded-3 p-3 mb-3 d-block" for="payCard">
+                                <div class="d-flex align-items-center gap-3">
+                                    <input class="form-check-input ev-radio m-0" type="radio" name="payment_method" id="payCard" value="card" checked onchange="togglePaymentDetails()">
+                                    <div>
+                                        <div class="fw-bold">
+                                            <i class="bi bi-credit-card-2-front ev-gold-icon me-2"></i>Pay by Card
+                                        </div>
+                                        <div class="ev-muted-text small">Credit or Debit Card (Visa, Mastercard)</div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Simple Card Fields (Shown when Card is selected) -->
+                            <div id="card-fields" class="ev-card-subbox rounded-3 p-3 mb-4">
+                                <div class="mb-3">
+                                    <label for="cardName" class="form-label ev-field-label">Cardholder Name</label>
+                                    <input type="text" id="cardName" class="form-control ev-input" placeholder="e.g. Alex Seretis">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="cardNumber" class="form-label ev-field-label">Card Number</label>
+                                    <input type="text" id="cardNumber" class="form-control ev-input" placeholder="•••• •••• •••• ••••" maxlength="19">
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <label for="cardExpiry" class="form-label ev-field-label">Expiry Date</label>
+                                        <input type="text" id="cardExpiry" class="form-control ev-input" placeholder="MM/YY" maxlength="5">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="cardCvv" class="form-label ev-field-label">CVV</label>
+                                        <input type="text" id="cardCvv" class="form-control ev-input" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Option 2: Cash -->
+                            <label class="ev-payment-option rounded-3 p-3 mb-3 d-block" for="payCash">
+                                <div class="d-flex align-items-center gap-3">
+                                    <input class="form-check-input ev-radio m-0" type="radio" name="payment_method" id="payCash" value="cash" onchange="togglePaymentDetails()">
+                                    <div>
+                                        <div class="fw-bold">
+                                            <i class="bi bi-cash-stack ev-gold-icon me-2"></i>Pay by Cash
+                                        </div>
+                                        <div class="ev-muted-text small">Pay in person at the EscapeVerse reception before your game</div>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <!-- Cash Note (Shown when Cash is selected) -->
+                            <div id="cash-note" class="ev-card-subbox rounded-3 p-3 mb-4 d-none">
+                                <div class="small ev-muted-text">
+                                    <i class="bi bi-info-circle ev-gold-icon me-1"></i>
+                                    Please arrive at least <strong>15 minutes</strong> before your scheduled session to complete payment at the front desk.
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn ev-btn-gold rounded-3 px-4 py-3 w-100 mt-2">
+                                <i class="bi bi-check2-circle me-1"></i> Confirm Booking (${{ total_price }})
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="col-lg-5">
+                <div class="card ev-static-card rounded-4">
+                    <div class="card-header ev-card-header p-4">
+                        <h2 class="h5 mb-0 ev-serif-title fw-bold">
+                            <i class="bi bi-receipt ev-gold-icon me-2"></i>Order Summary
+                        </h2>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <ul class="list-group list-group-flush mb-3">
+                            {% for item in cart_items %}
+                                <li class="list-group-item ev-list-item px-0 py-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="fw-bold">{{ item.title }}</div>
+                                        <div class="ev-muted-text small">{{ item.players }} Players</div>
+                                    </div>
+                                    <div class="fw-bold">${{ item.subtotal }}</div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="ev-total-box rounded-3 p-3 d-flex justify-content-between align-items-center">
+                            <div class="fw-bold text-uppercase small">Total Due</div>
+                            <div class="h4 mb-0 ev-serif-title fw-bold">${{ total_price }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}

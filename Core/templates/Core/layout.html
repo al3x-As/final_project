@@ -92,7 +92,9 @@
                                 <li>
                                     <form action="{% url 'logout' %}" method="post" style="margin: 0;">
                                         {% csrf_token %}
-                                        <button type="submit" class="dropdown-logout-btn">Log Out</button>
+                                        <button type="submit" class="dropdown-logout-btn">
+                                            <i class="bi bi-box-arrow-right"></i> Log Out
+                                        </button>
                                     </form>
                                 </li>
                             </ul>

@@ -22,7 +22,7 @@ urlpatterns = [
     
     path('', include('Core.urls')),
     path('rooms/', include('rooms.urls')),
-    path('', include('register.urls')),
+    path('register/', include('register.urls')),
     path('accounts/', include("django.contrib.auth.urls")),
     path("dashboard/", include("dashboard.urls")),
     path("staff/", include("staff_panel.urls")),
