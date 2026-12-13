@@ -143,28 +143,16 @@ def add_review(request):
     if request.method == "POST":
         form = ReviewForm(request.POST)
         if form.is_valid():
-
-            #store all the info that the user enter in the review form and display them into the review list
-            room = form.cleaned_data["room"]
-            rating = form.cleaned_data["rating"]
-            comment = form.cleaned_data["comment"]
-            reviews_list.append({
-                "user": request.user,
-                "room": room,
-                "rating": rating,
-                "comment": comment,
-            })
+            new_review = form.save(commit=False) #creates the review but not save it 
+            new_review.user = request.user #assign the current logged in user to the review
+            new_review.save()
             return HttpResponseRedirect(reverse("rooms:reviews"))
         else:
             return render(request, "rooms/reviews.html", {
-                "form": form,
-                "reviews": reviews_list,
+                "form": form
             })
-    else:
-        return render(request, "rooms/reviews.html", {
-            "form": ReviewForm(),
-            "reviews": reviews_list,
-        })
+
+    return HttpResponseRedirect(reverse("rooms:reviews"))
 
 def checkout(request):    
     return render(request, "rooms/checkout.html")

@@ -48,29 +48,6 @@
                     </div>
                 {% endif %}
 
-                
-                <div class="d-flex flex-column gap-3">
-                    {% for review in reviews %}
-                        <div class="card ev-static-card rounded-4">
-                            <div class="card-body p-4">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <div class="d-flex flex-wrap align-items-center gap-2">
-                                        <strong class="ev-author-name">{{ review.user.username }}</strong>
-                                        <div class="ev-muted-text small">on {{ review.room.title }}</div>
-                                    </div>
-                                    <div class="badge rounded-pill ev-badge-gold">{{ review.rating }}/5 <i class="bi bi-star-fill"></i></div>
-                                </div>
-                                <p class="ev-review-comment mb-0">{{ review.comment }}</p>
-                            </div>
-                        </div>
-                    {% empty %}
-                        <div class="ev-empty-box text-center p-5 rounded-4">
-                            <i class="bi bi-chat-square-quote fs-2 d-block mb-2 ev-gold-icon"></i>
-                            No reviews yet. Be the first to share your experience!
-                        </div>
-                    {% endfor %}
-                </div>
-
             </div>
         </div>
     </div>
